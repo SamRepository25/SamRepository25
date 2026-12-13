@@ -6,7 +6,7 @@
 
 ☁️ Interested in **Cloud Computing, IT Infrastructure, System Administration, Networking & Cybersecurity**
 
-📍 Bangalore, India
+📍 India
 
 ---
 
