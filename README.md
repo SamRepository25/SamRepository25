@@ -125,11 +125,12 @@ Cybersecurity Intelligence Assistant Bot
 
 <div align="center">
 
-<img height="180" src="https://github-stats-extended.vercel.app/api?username=SamRepository25&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117&show=contributions,all_time_contribs&contribs_include_own_repos=true&hide=contribs&number_format=short" /><img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SamRepository25&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" />
+<img height="180" src="https://github-readme-stats.vercel.app/api?username=SamRepository25&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" />
+<img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SamRepository25&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" />
 
 <br/>
 
-![Last year contributions](https://img.shields.io/badge/Last%20year%20contributions-1.3k-0078D4?logo=github)
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=SamRepository25&theme=tokyonight&hide_border=true&background=0d1117" />
 
 </div>
 
@@ -162,7 +163,7 @@ Cybersecurity Intelligence Assistant Bot
 
 ---
 
-## 📮 Connect With Me
+## 📫 Connect With Me
 
 <div align="center">
 
