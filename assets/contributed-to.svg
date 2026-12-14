@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="120" viewBox="0 0 430 120" role="img" aria-label="All-time contributed-to repository count will appear after the first workflow run">
+  <rect width="100%" height="100%" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <text x="24" y="38" fill="#7d8590" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1.1">ALL-TIME CONTRIBUTED TO</text>
+  <text x="24" y="91" fill="#70a5fd" font-family="Segoe UI, Arial, sans-serif" font-size="35" font-weight="700">Updating…</text>
+  <text x="406" y="104" text-anchor="end" fill="#8b949e" font-family="Segoe UI, Arial, sans-serif" font-size="10">Daily refresh</text>
+</svg>
