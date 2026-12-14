@@ -129,7 +129,7 @@ Cybersecurity Intelligence Assistant Bot
 
 <br/>
 
-<img src="https://raw.githubusercontent.com/SamRepository25/SamRepository25/main/assets/github-contributions.svg?v=24be0ee04c51" alt="GitHub contributions in the last year" />
+![Last year contributions](https://img.shields.io/badge/Last%20year%20contributions-1.3k-0078D4?logo=github)
 
 </div>
 
