@@ -105,7 +105,7 @@ Vulnerability & Security Assessment Tracker
 <td align="center" width="33%">
 
 ### 🤖 ThreatScope
-Cybersecurity intelligence assistant bot
+Cybersecurity Intelligence Assistant Bot
 
 [![Repo](https://img.shields.io/badge/View_Repo-181717?style=for-the-badge&logo=github)](https://github.com/SamRepository25/ThreatScope)
 
