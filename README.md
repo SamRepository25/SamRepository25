@@ -10,7 +10,7 @@
 
 <br/>
 
-![Profile Views](https://komarev.com/ghpvc/?username=SamRepository25&label=Profile%20Views&color=0078D4&style=for-the-badge)
+![Profile Views](https://komarev.com/ghpvc/?username=SamRepository25&label=Profile%20Views&color=0078D4&style=for-the-badge&logo=github&logoColor=white)
 ![Followers](https://img.shields.io/github/followers/SamRepository25?label=Followers&style=for-the-badge&logo=github&color=7B2FF7)
 ![Repos](https://img.shields.io/badge/Location-India-FF9933?style=for-the-badge&logo=googlemaps&logoColor=white)
 
@@ -66,10 +66,10 @@
 ![Routing](https://img.shields.io/badge/Routing_%26_Switching-0A66C2?style=for-the-badge&logo=cisco&logoColor=white)
 
 ### 🖥️ Operating Systems & Infrastructure
-![Windows 11](https://img.shields.io/badge/Windows_11-0078D4?style=for-the-badge&logo=windows11&logoColor=white)
+![Windows 11](https://img.shields.io/badge/Windows_11-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
-![Microsoft 365](https://img.shields.io/badge/Microsoft_365-D83B01?style=for-the-badge&logo=microsoft365&logoColor=white)
+![Microsoft 365](https://img.shields.io/badge/Microsoft_365-D83B01?style=for-the-badge&logo=microsoftoffice&logoColor=white)
 
 ### 🔐 Security
 ![Cybersecurity](https://img.shields.io/badge/Cybersecurity-C0392B?style=for-the-badge&logo=kalilinux&logoColor=white)
