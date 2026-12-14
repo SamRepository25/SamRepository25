@@ -1,95 +1,178 @@
-# Hi there! 🙋‍♂️
+<!-- ===================== HEADER BANNER ===================== -->
+<div align="center">
 
-# I'm **B SIMAK AHMED**
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0078D4,50:00B4D8,100:7B2FF7&height=240&section=header&text=B%20SIMAK%20AHMED&fontSize=58&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Cloud%20%7C%20IT%20Infrastructure%20%7C%20Networking%20%7C%20Cybersecurity&descSize=18&descAlignY=58" alt="header banner" width="100%"/>
 
-🎓 Computer Science & Engineering Student
+<!-- Typing animation -->
+<a href="https://codeforgedev.vercel.app/">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00B4D8&center=true&vCenter=true&width=700&lines=Hi+there!+%F0%9F%91%8B+I'm+Simak;CSE+Student+%7C+Cloud+%26+IT+Infrastructure+Enthusiast;Exploring+Microsoft+Azure+%26+Microsoft+365;Learning+Networking+%26+Cybersecurity;Building+skills+for+Cloud+%26+IT+Operations" alt="Typing SVG" />
+</a>
 
-☁️ Interested in **Cloud Computing, IT Infrastructure, System Administration, Networking & Cybersecurity**
+<br/>
 
-📍 India
+![Profile Views](https://komarev.com/ghpvc/?username=SamRepository25&label=Profile%20Views&color=0078D4&style=for-the-badge)
+![Followers](https://img.shields.io/github/followers/SamRepository25?label=Followers&style=for-the-badge&logo=github&color=7B2FF7)
+![Repos](https://img.shields.io/badge/Location-India-FF9933?style=for-the-badge&logo=googlemaps&logoColor=white)
+
+</div>
+
+---
+
+## 👨‍💻 About Me
+
+<table>
+<tr>
+<td>
+
+🎓 **Computer Science & Engineering Student**
+☁️ Passionate about **Cloud Computing & IT Infrastructure**
+🌐 Learning **Networking, System Administration & Cybersecurity**
+🔐 Interested in **Identity & Access Management (IAM)**
+📍 Based in **India**
+
+</td>
+</tr>
+</table>
 
 ---
 
 ## 🚀 Currently Exploring
 
-- ☁️ Microsoft Azure & Cloud Administration
-- 🖥️ IT Infrastructure & System Administration
-- 🌐 Computer Networking & Network Administration
-- 🔐 Cybersecurity & Information Security
-- 👥 Identity & Access Management (IAM)
-- 🏢 Microsoft 365 Administration
+<div align="center">
+
+| ☁️ Cloud | 🖥️ Infrastructure | 🌐 Networking | 🔐 Security | 👥 Identity | 🏢 Productivity |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| Microsoft Azure | System Administration | Network Administration | Cybersecurity | IAM | Microsoft 365 Admin |
+
+</div>
 
 ---
 
-## 🛠️ Technical Interests & Tools
+## 🛠️ Tech Stack & Tools
 
 ### ☁️ Cloud Computing
-- Microsoft Azure
-- Azure Virtual Machines
-- Azure Storage
-- Azure Networking
+![Azure](https://img.shields.io/badge/Microsoft_Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
+![Azure VM](https://img.shields.io/badge/Azure_Virtual_Machines-0089D6?style=for-the-badge&logo=microsoftazure&logoColor=white)
+![Azure Storage](https://img.shields.io/badge/Azure_Storage-005BA1?style=for-the-badge&logo=microsoftazure&logoColor=white)
+![Azure Networking](https://img.shields.io/badge/Azure_Networking-00B4D8?style=for-the-badge&logo=microsoftazure&logoColor=white)
 
 ### 🌐 Networking
-- Cisco Packet Tracer
-- TCP/IP
-- Routing & Switching
-- Network Fundamentals
+![Cisco](https://img.shields.io/badge/Cisco_Packet_Tracer-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white)
+![TCP/IP](https://img.shields.io/badge/TCP%2FIP-2C3E50?style=for-the-badge&logo=wireshark&logoColor=white)
+![Routing](https://img.shields.io/badge/Routing_%26_Switching-0A66C2?style=for-the-badge&logo=cisco&logoColor=white)
 
 ### 🖥️ Operating Systems & Infrastructure
-- Windows 11
-- Linux
-- System Administration
-- IT Operations
+![Windows 11](https://img.shields.io/badge/Windows_11-0078D4?style=for-the-badge&logo=windows11&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
+![Microsoft 365](https://img.shields.io/badge/Microsoft_365-D83B01?style=for-the-badge&logo=microsoft365&logoColor=white)
 
 ### 🔐 Security
-- Cybersecurity Fundamentals
-- Vulnerability Management
-- Website Security
-- Access Control & Security Assessment
+![Cybersecurity](https://img.shields.io/badge/Cybersecurity-C0392B?style=for-the-badge&logo=kalilinux&logoColor=white)
+![Vulnerability Mgmt](https://img.shields.io/badge/Vulnerability_Management-8E44AD?style=for-the-badge&logo=hackthebox&logoColor=white)
+![Access Control](https://img.shields.io/badge/Access_Control-2ECC71?style=for-the-badge&logo=auth0&logoColor=white)
 
-### 🛠️ Tools & Platforms
-- Microsoft Azure Portal
-- Git & GitHub
-- Visual Studio Code
-- Cisco Packet Tracer
+### 🧰 Tools & Platforms
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)
+![Azure Portal](https://img.shields.io/badge/Azure_Portal-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
 
 ---
 
 ## 📂 Featured Projects
 
-- 🖥️ **[Linux System Monitor](https://github.com/SamRepository25/Linux-System-Monitor)** — System Resource Monitoring Tool
-- 🔍 **[VSAT](https://github.com/SamRepository25/Vulnerability-Security-Assessment-Tracker)** — Vulnerability and Security Assessment Tracker
-- 🤖 **[ThreatScope](https://github.com/SamRepository25/ThreatScope)** — Cybersecurity Intelligence Assistant Bot
+<div align="center">
+
+<table>
+<tr>
+<td align="center" width="33%">
+
+### 🖥️ Linux System Monitor
+System resource monitoring tool
+
+[![Repo](https://img.shields.io/badge/View_Repo-181717?style=for-the-badge&logo=github)](https://github.com/SamRepository25/Linux-System-Monitor)
+
+</td>
+<td align="center" width="33%">
+
+### 🔍 VSAT
+Vulnerability & Security Assessment Tracker
+
+[![Repo](https://img.shields.io/badge/View_Repo-181717?style=for-the-badge&logo=github)](https://github.com/SamRepository25/Vulnerability-Security-Assessment-Tracker)
+
+</td>
+<td align="center" width="33%">
+
+### 🤖 ThreatScope
+Cybersecurity intelligence assistant bot
+
+[![Repo](https://img.shields.io/badge/View_Repo-181717?style=for-the-badge&logo=github)](https://github.com/SamRepository25/ThreatScope)
+
+</td>
+</tr>
+</table>
+
+</div>
+
+---
+
+## 📊 GitHub Stats
+
+<div align="center">
+
+<img height="180" src="https://github-readme-stats.vercel.app/api?username=SamRepository25&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" />
+<img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SamRepository25&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" />
+
+<br/>
+
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=SamRepository25&theme=tokyonight&hide_border=true&background=0d1117" />
+
+</div>
 
 ---
 
 ## 🎯 Career Interests
 
-- ☁️ Cloud Administrator
-- 🖥️ System Administrator
-- 🌐 Network Administrator
-- 🔐 Identity & Access Administrator
-- 🏢 IT Operations Analyst
-- 💻 Cloud Support Engineer
+<div align="center">
+
+| Role | Focus |
+|:---|:---|
+| ☁️ **Cloud Administrator** | Azure resources, VMs, storage, networking |
+| 🖥️ **System Administrator** | Windows & Linux servers, user management |
+| 🌐 **Network Administrator** | Routing, switching, troubleshooting |
+| 🔐 **Identity & Access Administrator** | IAM, access control, permissions |
+| 🏢 **IT Operations Analyst** | Monitoring, support, process improvement |
+| 💻 **Cloud Support Engineer** | Troubleshooting cloud issues |
+
+</div>
 
 ---
 
-## 🎯 Goals
+## 🏁 Goals
 
-- Gain practical experience in cloud infrastructure and administration.
-- Develop strong networking and troubleshooting skills.
-- Explore Microsoft Azure and enterprise IT environments.
-- Understand cybersecurity and infrastructure management.
-- Build a career in Cloud Computing and IT Operations.
+- ✅ Gain practical experience in cloud infrastructure and administration
+- ✅ Develop strong networking and troubleshooting skills
+- ✅ Explore Microsoft Azure and enterprise IT environments
+- ✅ Understand cybersecurity and infrastructure management
+- ✅ Build a career in Cloud Computing and IT Operations
 
 ---
 
 ## 📫 Connect With Me
 
-- 🌐 **Portfolio:** [CodeForgeDev](https://codeforgedev.vercel.app/)
-- 💼 **LinkedIn:** [B SIMAK AHMED](https://www.linkedin.com/in/simakahmed)
-- 📧 **Mail ID:** [My Outlook](mailto:simakahmed@outlook.com)
+<div align="center">
 
----
+[![Portfolio](https://img.shields.io/badge/Portfolio-CodeForgeDev-7B2FF7?style=for-the-badge&logo=vercel&logoColor=white)](https://codeforgedev.vercel.app/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-B_SIMAK_AHMED-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/simakahmed)
+[![Email](https://img.shields.io/badge/Email-simakahmed@outlook.com-0078D4?style=for-the-badge&logo=microsoftoutlook&logoColor=white)](mailto:simakahmed@outlook.com)
+[![GitHub](https://img.shields.io/badge/GitHub-SamRepository25-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SamRepository25)
 
-⭐ Thanks for visiting my profile! Feel free to explore my repositories and connect with me.
+<br/>
+
+⭐ *Thanks for visiting my profile! Feel free to explore my repositories and connect with me.*
+
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7B2FF7,50:00B4D8,100:0078D4&height=120&section=footer" width="100%"/>
