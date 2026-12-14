@@ -25,9 +25,13 @@
 <td>
 
 🎓 **Computer Science & Engineering Student**
+
 ☁️ Passionate about **Cloud Computing & IT Infrastructure**
+
 🌐 Learning **Networking, System Administration & Cybersecurity**
+
 🔐 Interested in **Identity & Access Management (IAM)**
+
 📍 Based in **India**
 
 </td>
