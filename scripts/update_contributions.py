@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Generate a compact SVG showing the rolling last-12-month GitHub contribution total."""
+"""Update the rolling last-12-month contribution badge in README.md."""
 
 import json
+import re
 import urllib.request
 from pathlib import Path
-from xml.sax.saxutils import escape
 
 USERNAME = "SamRepository25"
 API_URL = f"https://github-contributions-api.jogruber.de/v4/{USERNAME}?y=last"
-OUTPUT = Path("assets/github-contributions.svg")
+README = Path("README.md")
+BADGE_PATTERN = re.compile(
+    r"!\[Last year contributions\]\(https://img\.shields\.io/badge/"
+    r"Last%20year%20contributions-[^)]*\)"
+)
 
 
 def short_number(value: int) -> str:
@@ -31,20 +35,17 @@ def main() -> None:
     if not isinstance(total, int) or total < 0:
         raise ValueError("API response did not contain a valid total.lastYear value")
 
-    label = escape("CONTRIBUTIONS (LAST YEAR)")
-    value = escape(short_number(total))
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="495" height="112" viewBox="0 0 495 112" role="img" aria-labelledby="title desc">
-  <title id="title">GitHub contributions in the last year</title>
-  <desc id="desc">{total} contributions in the last twelve months</desc>
-  <rect x="0.5" y="0.5" width="494" height="111" rx="8" fill="#0d1117" stroke="#30363d"/>
-  <text x="24" y="38" fill="#8b949e" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" letter-spacing="1.2">{label}</text>
-  <text x="24" y="82" fill="#70a5fd" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700">{value}</text>
-  <text x="112" y="81" fill="#8b949e" font-family="Arial, Helvetica, sans-serif" font-size="13">updated automatically</text>
-</svg>
-'''
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(svg, encoding="utf-8")
-    print(f"Updated contribution badge: {total} ({value})")
+    badge = (
+        f"![Last year contributions](https://img.shields.io/badge/"
+        f"Last%20year%20contributions-{short_number(total)}-0078D4?logo=github)"
+    )
+    content = README.read_text(encoding="utf-8")
+    updated, count = BADGE_PATTERN.subn(badge, content, count=1)
+    if count != 1:
+        raise ValueError("Could not find exactly one contribution badge in README.md")
+
+    README.write_text(updated, encoding="utf-8")
+    print(f"Updated README contribution badge: {total} ({short_number(total)})")
 
 
 if __name__ == "__main__":
