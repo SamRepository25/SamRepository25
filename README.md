@@ -125,7 +125,7 @@ Cybersecurity Intelligence Assistant Bot
 
 <div align="center">
 
-<img height="180" src="https://github-stats-extended.vercel.app/api?username=SamRepository25&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117&show=all_time_contribs&contribs_include_own_repos=true&hide=contribs" /><img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SamRepository25&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" />
+<img height="180" src="https://github-stats-extended.vercel.app/api?username=SamRepository25&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117&show=contributions,all_time_contribs&contribs_include_own_repos=true&hide=contribs&number_format=short&number_precision=1" /><img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SamRepository25&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" />
 
 <br/>
 
