@@ -170,7 +170,6 @@ Cybersecurity intelligence assistant bot
 [![Portfolio](https://img.shields.io/badge/Portfolio-CodeForgeDev-7B2FF7?style=for-the-badge&logo=vercel&logoColor=white)](https://codeforgedev.vercel.app/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-B_SIMAK_AHMED-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/simakahmed)
 [![Email](https://img.shields.io/badge/Email-simakahmed@outlook.com-0078D4?style=for-the-badge&logo=microsoftoutlook&logoColor=white)](mailto:simakahmed@outlook.com)
-[![GitHub](https://img.shields.io/badge/GitHub-SamRepository25-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SamRepository25)
 
 <br/>
 
