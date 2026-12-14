@@ -10,7 +10,7 @@
 
 <br/>
 
-![GitHub](https://img.shields.io/badge/GitHub-Profile%20Views-0078D4?style=for-the-badge&logo=github&logoColor=white) ![Profile Views](https://komarev.com/ghpvc/?username=SamRepository25&label=Profile%20Views&color=0078D4&style=for-the-badge)
+![Profile Views](https://komarev.com/ghpvc/?username=SamRepository25&label=Profile%20Views&color=0078D4&style=for-the-badge)
 ![Followers](https://img.shields.io/github/followers/SamRepository25?label=Followers&style=for-the-badge&logo=github&color=7B2FF7)
 ![Repos](https://img.shields.io/badge/Location-India-FF9933?style=for-the-badge&logo=googlemaps&logoColor=white)
 
@@ -163,7 +163,7 @@ Cybersecurity Intelligence Assistant Bot
 
 ---
 
-## 📫 Connect With Me
+## 📮 Connect With Me
 
 <div align="center">
 
