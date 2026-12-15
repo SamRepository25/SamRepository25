@@ -183,7 +183,7 @@ export default async function handler(req, res) {
       <g font-family="Segoe UI, Arial, sans-serif">
 
         <text x="25" y="34" font-size="18" font-weight="600"
-              fill="#70a5fd">GitHub Stats</text>
+              fill="#70a5fd">B SIMAK AHMED&#39;s GitHub Stats</text>
 
         <path d="M25 49 H470"
               stroke="#292e42" stroke-width="1"/>
