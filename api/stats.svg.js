@@ -91,19 +91,22 @@ export default async function handler(req, res) {
 
     const contributedTo = repositories.size;
 
+    // Lifetime totals: use the viewer's authored PR and issue connections.
+    // This avoids requesting a contributionsCollection spanning the account's full age.
     const lifetimeQuery = `
-      query($from: DateTime!, $to: DateTime!) {
+      query {
         viewer {
-          contributionsCollection(from: $from, to: $to) {
-            totalPullRequestContributions
-            totalIssueContributions
+          pullRequests(first: 1, states: [OPEN, CLOSED, MERGED]) {
+            totalCount
+          }
+          issues(first: 1, states: [OPEN, CLOSED]) {
+            totalCount
           }
         }
       }`;
-    const lifetimeData = await github(lifetimeQuery, { from: viewer.createdAt, to });
-    const lifetime = lifetimeData.viewer.contributionsCollection;
-    const totalPRs = lifetime.totalPullRequestContributions;
-    const totalIssues = lifetime.totalIssueContributions;
+    const lifetimeData = await github(lifetimeQuery);
+    const totalPRs = lifetimeData.viewer.pullRequests.totalCount;
+    const totalIssues = lifetimeData.viewer.issues.totalCount;
 
     let totalStars = 0;
     let repoAfter = null;
