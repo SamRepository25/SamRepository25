@@ -135,7 +135,7 @@ Cybersecurity Intelligence Assistant Bot
 
 <br/>
 
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=SamRepository25&theme=tokyonight&hide_border=true&background=0d1117&hide_total_contributions=true" />
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=SamRepository25&theme=tokyonight&hide_border=true&background=0d1117" />
 
 </div>
 
