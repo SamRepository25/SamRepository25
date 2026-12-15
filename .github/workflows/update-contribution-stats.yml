@@ -58,6 +58,33 @@ jobs:
           const firstYear = new Date(profile.user.createdAt).getUTCFullYear();
           const now = new Date();
           const currentYear = now.getUTCFullYear();
+          const lastYearFrom = new Date(now.getTime() - 365 * 86400000).toISOString();
+          const statsQuery = `query($login: String!, $from: DateTime!, $to: DateTime!) {
+            user(login: $login) {
+              contributionsCollection(from: $from, to: $to) {
+                totalCommitContributions
+                totalPullRequestContributions
+                totalIssueContributions
+                commitContributionsByRepository(maxRepositories: 100) { repository { nameWithOwner } }
+                issueContributionsByRepository(maxRepositories: 100) { repository { nameWithOwner } }
+                pullRequestContributionsByRepository(maxRepositories: 100) { repository { nameWithOwner } }
+                repositoryContributions(first: 100) { nodes { repository { nameWithOwner } } }
+              }
+              repositories(first: 100, ownerAffiliations: OWNER, isFork: false) { nodes { stargazerCount } }
+            }
+          }`;
+          const liveStats = await graphql(statsQuery, { login, from: lastYearFrom, to: now.toISOString() });
+          const lastYear = liveStats.user.contributionsCollection;
+          const commitsLastYear = lastYear.totalCommitContributions;
+          const prsLastYear = lastYear.totalPullRequestContributions;
+          const issuesLastYear = lastYear.totalIssueContributions;
+          const repositoriesLastYear = new Set();
+          for (const key of ["commitContributionsByRepository", "issueContributionsByRepository", "pullRequestContributionsByRepository"]) {
+            for (const item of lastYear[key]) repositoriesLastYear.add(item.repository.nameWithOwner);
+          }
+          for (const item of lastYear.repositoryContributions.nodes) repositoriesLastYear.add(item.repository.nameWithOwner);
+          const starsEarned = liveStats.user.repositories.nodes.reduce((sum, repo) => sum + repo.stargazerCount, 0);
+          const compact = value => value >= 1000 ? (Math.floor(value / 100) / 10).toFixed(1).replace(/\\.0$/, "") + "k" : String(value);
           let totalContributions = 0;
           const contributedRepositories = new Set();
           const contributionDays = new Map();
@@ -159,6 +186,32 @@ jobs:
             "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"
           })[char]);
 
+          const profileStatsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="356" height="215" viewBox="0 0 356 215" role="img" aria-labelledby="stats-title">
+          <title id="stats-title">${escapeXml(login)}'s GitHub Stats</title>
+          <rect width="356" height="215" rx="7" fill="#0d1117"/>
+          <text x="56" y="39" fill="#70a5fd" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700">${escapeXml(login === "SamRepository25" ? "B SIMAK AHMED" : login)}'s GitHub Stats</text>
+          <g font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#39c5b4">
+            <g fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M65 64l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/>
+              <path d="M64 94a8 8 0 1 1-2.2 5.5M60 94v5h5M64 99l4 4"/>
+              <path d="M62 122l-3 3 3 3M70 122l3 3-3 3M67 120l-2 10"/>
+              <circle cx="65" cy="151" r="8"/><path d="M65 146v6M65 155v.2"/>
+              <path d="M60 175h10v13l-5-3-5 3z"/>
+            </g>
+            <text x="84" y="77">Total Stars Earned:</text>
+            <text x="84" y="106">Total Commits (last year):</text>
+            <text x="84" y="135">Total PRs:</text>
+            <text x="84" y="164">Total Issues:</text>
+            <text x="84" y="193">Contributed to (last year):</text>
+          </g>
+          <g font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#39c5b4" text-anchor="end">
+            <text x="339" y="77">${compact(starsEarned)}</text>
+            <text x="339" y="106">${compact(commitsLastYear)}</text>
+            <text x="339" y="135">${compact(prsLastYear)}</text>
+            <text x="339" y="164">${compact(issuesLastYear)}</text>
+            <text x="339" y="193">${repositoriesLastYear.size}</text>
+          </g></svg>`;
+
           const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="title desc">
           <title id="title">GitHub Streak Stats</title>
           <desc id="desc">Total contributions, current contribution streak, and longest contribution streak.</desc>
@@ -192,14 +245,15 @@ jobs:
           const nextReadme = readme.slice(0, start) + replacement + readme.slice(end + endMarker.length);
           fs.writeFileSync("README.md", nextReadme);
           fs.writeFileSync("assets/github-streak-stats.svg", svg);
-          console.log(`Updated stats: ${totalContributions} contributions (${contributionLabel}) across ${contributedRepositories.size} contributed repositories; current streak ${currentStreak}, longest streak ${longestStreak}.`);
+          fs.writeFileSync("assets/github-profile-stats.svg", profileStatsSvg);
+          console.log(`Updated stats: ${totalContributions} contributions (${contributionLabel}); ${compact(commitsLastYear)} commits, ${prsLastYear} PRs, ${issuesLastYear} issues, ${repositoriesLastYear.size} repositories contributed to in the last year; ${starsEarned} stars; current streak ${currentStreak}, longest streak ${longestStreak}.`);
           NODE
 
       - name: Commit updated statistics
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/github-streak-stats.svg
+          git add README.md assets/github-streak-stats.svg assets/github-profile-stats.svg
           if git diff --cached --quiet; then
             echo "Statistics are already up to date."
             exit 0
