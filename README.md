@@ -125,15 +125,12 @@ Cybersecurity Intelligence Assistant Bot
 
 <div align="center">
 
-<!-- CONTRIBUTION_STATS_START -->
-<!-- CONTRIBUTION_STATS_END -->
-
-<img src="https://raw.githubusercontent.com/SamRepository25/SamRepository25/main/assets/github-profile-stats.svg" alt="GitHub profile statistics" width="356" />
+<img height="180" src="https://github-readme-stats.vercel.app/api?username=SamRepository25&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" />
 <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SamRepository25&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" />
 
 <br/>
 
-<img src="https://raw.githubusercontent.com/SamRepository25/SamRepository25/main/assets/github-streak-stats.svg" alt="GitHub streak statistics" width="495" />
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=SamRepository25&theme=tokyonight&hide_border=true&background=0d1117" />
 
 </div>
 
