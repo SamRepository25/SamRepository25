@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/api/stats.svg",
+      "permanent": false
+    }
+  ]
+}
