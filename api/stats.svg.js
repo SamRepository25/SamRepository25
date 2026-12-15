@@ -138,9 +138,6 @@ export default async function handler(req, res) {
          role="img" aria-label="B SIMAK AHMED's combined GitHub statistics, languages, and streaks">
       <rect width="1100" height="520" rx="8" fill="#0d1117"/>
       <g font-family="Arial, Helvetica, sans-serif">
-        <path d="M28 8 H1072" stroke="#30363d"/>
-        <text x="32" y="62" fill="#e6edf3" font-size="27" font-weight="700">📊 GitHub Stats</text>
-        <path d="M28 78 H1072" stroke="#30363d"/>
 
         <!-- GitHub profile statistics -->
         <text x="90" y="132" fill="#70a5fd" font-size="20" font-weight="700">B SIMAK AHMED&#39;s GitHub Stats</text>
@@ -189,10 +186,10 @@ export default async function handler(req, res) {
         <text x="340" y="448" text-anchor="middle" fill="#7aa2f7" font-size="17">Total Contributions</text>
         <text x="340" y="480" text-anchor="middle" fill="#56b6a9" font-size="14">Aug 16, 2025 - Present</text>
 
-        <circle cx="548" cy="414" r="48" fill="none" stroke="#7aa2f7" stroke-width="6"/>
-        <text x="548" y="425" text-anchor="middle" fill="#c792ea" font-size="31" font-weight="700">3</text>
-        <text x="548" y="463" text-anchor="middle" fill="#c792ea" font-size="16" font-weight="700">Current Streak</text>
-        <text x="548" y="490" text-anchor="middle" fill="#56b6a9" font-size="14">Dec 13 - Dec 15</text>
+        <circle cx="548" cy="405" r="41" fill="none" stroke="#7aa2f7" stroke-width="6"/>
+        <text x="548" y="416" text-anchor="middle" fill="#c792ea" font-size="31" font-weight="700">3</text>
+        <text x="548" y="470" text-anchor="middle" fill="#c792ea" font-size="16" font-weight="700">Current Streak</text>
+        <text x="548" y="497" text-anchor="middle" fill="#56b6a9" font-size="14">Dec 13 - Dec 15</text>
 
         <text x="756" y="414" text-anchor="middle" fill="#7aa2f7" font-size="34" font-weight="700">13</text>
         <text x="756" y="448" text-anchor="middle" fill="#7aa2f7" font-size="17">Longest Streak</text>
