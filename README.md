@@ -125,7 +125,7 @@ Cybersecurity Intelligence Assistant Bot
 
 <div align="center">
 
-<img height="180" src="https://github-readme-stats.vercel.app/api?username=SamRepository25&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" />
+<img height="180" src="https://github-live-profile-stats.vercel.app/api/stats.svg" />
 <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SamRepository25&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" />
 
 <br/>
