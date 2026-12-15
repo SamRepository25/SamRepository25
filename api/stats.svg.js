@@ -134,10 +134,10 @@ export default async function handler(req, res) {
 
     const format = value => Number(value || 0).toLocaleString("en-US");
     const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520"
+    <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430"
          role="img" aria-label="B SIMAK AHMED's combined GitHub statistics, languages, and streaks">
-      <rect width="1100" height="520" rx="8" fill="#0d1117"/>
-      <g font-family="Arial, Helvetica, sans-serif">
+      <rect width="1100" height="430" rx="8" fill="#0d1117"/>
+      <g font-family="Arial, Helvetica, sans-serif" transform="translate(0 -90)">
 
         <!-- GitHub profile statistics -->
         <text x="90" y="132" fill="#70a5fd" font-size="20" font-weight="700">B SIMAK AHMED&#39;s GitHub Stats</text>
@@ -194,7 +194,7 @@ export default async function handler(req, res) {
         <text x="756" y="414" text-anchor="middle" fill="#7aa2f7" font-size="34" font-weight="700">13</text>
         <text x="756" y="448" text-anchor="middle" fill="#7aa2f7" font-size="17">Longest Streak</text>
         <text x="756" y="480" text-anchor="middle" fill="#56b6a9" font-size="14">Aug 26 - Sep 7</text>
-        <path d="M28 510 H1072" stroke="#30363d"/>
+
       </g>
     </svg>`;
 
