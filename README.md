@@ -130,7 +130,7 @@ Cybersecurity Intelligence Assistant Bot
 ![Repositories Contributed To](https://img.shields.io/badge/Repositories_Contributed_To-10-7B2FF7?style=for-the-badge&logo=github&logoColor=white)
 <!-- CONTRIBUTION_STATS_END -->
 
-<img height="180" src="https://github-readme-stats.vercel.app/api?username=SamRepository25&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" />
+<img src="assets/github-profile-stats.svg" alt="GitHub profile statistics" width="356" />
 <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SamRepository25&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" />
 
 <br/>
