@@ -6,20 +6,30 @@ export default async function handler(req, res) {
     return res.status(500).send("GitHub token is missing");
   }
 
+  const endpoint = "https://api.github.com/graphql";
+
   async function github(query, variables = {}) {
-    const response = await fetch("https://api.github.com/graphql", {
+    const response = await fetch(endpoint, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
+        "User-Agent": "GitHub-Live-Profile-Stats"
       },
-      body: JSON.stringify({ query, variables }),
+      body: JSON.stringify({ query, variables })
     });
 
     const result = await response.json();
 
     if (!response.ok || result.errors) {
-      throw new Error("GitHub API request failed");
+      console.error(
+        "GitHub GraphQL error:",
+        JSON.stringify(result)
+      );
+      throw new Error(
+        result.errors?.map(e => e.message).join("; ") ||
+        `GitHub API HTTP ${response.status}`
+      );
     }
 
     return result.data;
@@ -30,156 +40,183 @@ export default async function handler(req, res) {
     const yearAgo = new Date(now);
     yearAgo.setUTCDate(yearAgo.getUTCDate() - 365);
 
-    const baseQuery = `
-      query {
-        viewer {
-          createdAt
-          contributionsCollection(from: "${yearAgo.toISOString()}", to: "${now.toISOString()}") {
-            totalCommitContributions
-            commitContributionsByRepository(maxRepositories: 100) {
-              repository { nameWithOwner }
-            }
-          }
-        }
-      }
-    `;
+    const from = yearAgo.toISOString();
+    const to = now.toISOString();
 
-    const base = await github(baseQuery);
-    const viewer = base.viewer;
-    const commits =
-      viewer.contributionsCollection.totalCommitContributions;
-
-    const repos = new Set(
-      viewer.contributionsCollection.commitContributionsByRepository
-        .map(item => item.repository.nameWithOwner)
-    );
-
-    // Collect repositories from PRs, issues and reviews.
-    const contributionQuery = `
-      query($from: DateTime!, $to: DateTime!, $after: String) {
+    // 1. Commits in the last 365 days.
+    const commitsQuery = `
+      query($from: DateTime!, $to: DateTime!) {
         viewer {
           contributionsCollection(from: $from, to: $to) {
-            pullRequestContributions(first: 100, after: $after) {
-              nodes { repository { nameWithOwner } }
-              pageInfo { hasNextPage endCursor }
-            }
-            issueContributions(first: 100, after: $after) {
-              nodes { repository { nameWithOwner } }
-              pageInfo { hasNextPage endCursor }
-            }
-            pullRequestReviewContributions(first: 100, after: $after) {
-              nodes { repository { nameWithOwner } }
-              pageInfo { hasNextPage endCursor }
-            }
+            totalCommitContributions
           }
         }
       }
     `;
 
-    for (const field of [
-      "pullRequestContributions",
-      "issueContributions",
-      "pullRequestReviewContributions"
-    ]) {
-      let after = null;
-      let hasNextPage = true;
+    const commitData = await github(commitsQuery, { from, to });
 
-      while (hasNextPage) {
-        const data = await github(contributionQuery, {
-          from: yearAgo.toISOString(),
-          to: now.toISOString(),
-          after
-        });
+    const commits =
+      commitData.viewer.contributionsCollection
+        .totalCommitContributions;
 
-        const connection =
-          data.viewer.contributionsCollection[field];
+    // 2. Distinct repositories across contribution categories.
+    const repositoryFields = [
+      "commitContributionsByRepository",
+      "pullRequestContributionsByRepository",
+      "issueContributionsByRepository",
+      "pullRequestReviewContributionsByRepository"
+    ];
 
-        connection.nodes.forEach(item => {
-          repos.add(item.repository.nameWithOwner);
-        });
+    const repositories = new Set();
 
-        hasNextPage = connection.pageInfo.hasNextPage;
-        after = connection.pageInfo.endCursor;
-      }
-    }
-
-    // Sum contribution totals for every calendar year since account creation.
-    let allTimeContributions = 0;
-    const firstYear = new Date(viewer.createdAt).getUTCFullYear();
-
-    for (let year = firstYear; year <= now.getUTCFullYear(); year++) {
-      const from = new Date(Date.UTC(year, 0, 1));
-      const to = new Date(Date.UTC(year, 11, 31, 23, 59, 59));
-
-      const start = new Date(
-        Math.max(from.getTime(), new Date(viewer.createdAt).getTime())
-      );
-
-      const end = new Date(Math.min(to.getTime(), now.getTime()));
-
-      const yearlyQuery = `
+    for (const field of repositoryFields) {
+      const query = `
         query($from: DateTime!, $to: DateTime!) {
           viewer {
             contributionsCollection(from: $from, to: $to) {
-              contributionCalendar {
-                totalContributions
+              ${field}(maxRepositories: 100) {
+                repository {
+                  nameWithOwner
+                }
               }
             }
           }
         }
       `;
 
-      const data = await github(yearlyQuery, {
-        from: start.toISOString(),
-        to: end.toISOString()
+      const data = await github(query, { from, to });
+
+      const items =
+        data.viewer.contributionsCollection[field];
+
+      items.forEach(item => {
+        repositories.add(item.repository.nameWithOwner);
+      });
+    }
+
+    // Include repositories created during the last 365 days.
+    const createdReposQuery = `
+      query($from: DateTime!, $to: DateTime!) {
+        viewer {
+          contributionsCollection(from: $from, to: $to) {
+            repositoryContributions(first: 100) {
+              nodes {
+                repository {
+                  nameWithOwner
+                }
+              }
+            }
+          }
+        }
+      }
+    `;
+
+    const createdData = await github(createdReposQuery, { from, to });
+
+    createdData.viewer.contributionsCollection
+      .repositoryContributions.nodes.forEach(item => {
+        repositories.add(item.repository.nameWithOwner);
+      });
+
+    const contributedTo = repositories.size;
+
+    // 3. All-time contributions: sum every contribution year.
+    const yearsQuery = `
+      query {
+        viewer {
+          contributionYears
+        }
+      }
+    `;
+
+    const yearsData = await github(yearsQuery);
+    const years = yearsData.viewer.contributionYears;
+
+    let allTimeContributions = 0;
+
+    const yearlyQuery = `
+      query($from: DateTime!, $to: DateTime!) {
+        viewer {
+          contributionsCollection(from: $from, to: $to) {
+            contributionCalendar {
+              totalContributions
+            }
+          }
+        }
+      }
+    `;
+
+    for (const year of years) {
+      const start = `${year}-01-01T00:00:00Z`;
+      const end = year === now.getUTCFullYear()
+        ? now.toISOString()
+        : `${year}-12-31T23:59:59Z`;
+
+      const yearlyData = await github(yearlyQuery, {
+        from: start,
+        to: end
       });
 
       allTimeContributions +=
-        data.viewer.contributionsCollection.contributionCalendar
-          .totalContributions;
+        yearlyData.viewer.contributionsCollection
+          .contributionCalendar.totalContributions;
     }
 
-    const contributedTo = repos.size;
-
-    const number = value =>
+    const format = value =>
       value.toLocaleString("en-US");
 
+    // 4. Tokyo Night SVG card.
     const svg = `
     <svg xmlns="http://www.w3.org/2000/svg"
          width="495" height="195" viewBox="0 0 495 195">
+
       <rect x="0.5" y="0.5" width="494" height="194"
             rx="5" fill="#0d1117" stroke="#30363d"/>
 
-      <text x="25" y="35" fill="#70a5fd"
+      <text x="25" y="35"
+            fill="#70a5fd"
             font-family="Arial,sans-serif"
-            font-size="18" font-weight="600">
+            font-size="18"
+            font-weight="600">
         GitHub Stats
       </text>
 
       <g font-family="Arial,sans-serif" fill="#c9d1d9">
+
         <text x="25" y="75" font-size="13">
           Total Commits (last year)
         </text>
-        <text x="465" y="75" text-anchor="end"
-              font-size="14" font-weight="600" fill="#70a5fd">
-          ${number(commits)}
+        <text x="465" y="75"
+              text-anchor="end"
+              font-size="14"
+              font-weight="600"
+              fill="#70a5fd">
+          ${format(commits)}
         </text>
 
         <text x="25" y="115" font-size="13">
           Contributed to (last year)
         </text>
-        <text x="465" y="115" text-anchor="end"
-              font-size="14" font-weight="600" fill="#70a5fd">
-          ${number(contributedTo)}
+        <text x="465" y="115"
+              text-anchor="end"
+              font-size="14"
+              font-weight="600"
+              fill="#70a5fd">
+          ${format(contributedTo)}
         </text>
 
         <text x="25" y="155" font-size="13">
           Total Contributions (all time)
         </text>
-        <text x="465" y="155" text-anchor="end"
-              font-size="14" font-weight="600" fill="#70a5fd">
-          ${number(allTimeContributions)}
+        <text x="465" y="155"
+              text-anchor="end"
+              font-size="14"
+              font-weight="600"
+              fill="#70a5fd">
+          ${format(allTimeContributions)}
         </text>
+
       </g>
     </svg>`;
 
@@ -188,6 +225,7 @@ export default async function handler(req, res) {
     return res.status(200).send(svg);
 
   } catch (error) {
+    console.error("Stats endpoint failed:", error);
     return res.status(500).send("Unable to load GitHub statistics");
   }
 }
