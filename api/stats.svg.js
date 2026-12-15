@@ -57,6 +57,9 @@ export default async function handler(req, res) {
         viewer {
           contributionsCollection(from: $from, to: $to) {
             totalCommitContributions
+            contributionCalendar {
+              totalContributions
+            }
             commitContributionsByRepository(maxRepositories: 100) {
               repository {
                 nameWithOwner
@@ -71,6 +74,8 @@ export default async function handler(req, res) {
     const collection = commitData.viewer.contributionsCollection;
 
     const commits = collection.totalCommitContributions;
+    const contributions =
+      collection.contributionCalendar.totalContributions;
     const repositories = new Set();
 
     collection.commitContributionsByRepository.forEach(item => {
@@ -171,45 +176,6 @@ export default async function handler(req, res) {
 
     const contributedTo = repositories.size;
 
-    // All-time contributions, summed year by year.
-    let allTimeContributions = 0;
-
-    const yearlyQuery = `
-      query($from: DateTime!, $to: DateTime!) {
-        viewer {
-          contributionsCollection(from: $from, to: $to) {
-            contributionCalendar {
-              totalContributions
-            }
-          }
-        }
-      }
-    `;
-
-    for (
-      let year = firstYear;
-      year <= now.getUTCFullYear();
-      year++
-    ) {
-      const start = new Date(Date.UTC(year, 0, 1));
-
-      const end = new Date(
-        Math.min(
-          Date.UTC(year + 1, 0, 1) - 1000,
-          now.getTime()
-        )
-      );
-
-      const yearlyData = await github(yearlyQuery, {
-        from: start.toISOString(),
-        to: end.toISOString()
-      });
-
-      allTimeContributions +=
-        yearlyData.viewer.contributionsCollection
-          .contributionCalendar.totalContributions;
-    }
-
     const format = value => value.toLocaleString("en-US");
 
     // Tokyo Night GitHub Stats card.
@@ -242,16 +208,16 @@ export default async function handler(req, res) {
         </g>
 
         <g fill="#a9b1d6" font-size="13">
-          <text x="55" y="82">Total Commits (last year)</text>
-          <text x="55" y="124">Contributed to (last year)</text>
-          <text x="55" y="166">Total Contributions (all time)</text>
+          <text x="55" y="82">Total Commits (last 365 days)</text>
+          <text x="55" y="124">Total Contributions (last 365 days)</text>
+          <text x="55" y="166">Contributed to (last 365 days)</text>
         </g>
 
         <g fill="#70a5fd" font-size="14" font-weight="600"
            text-anchor="end">
           <text x="465" y="82">${format(commits)}</text>
-          <text x="465" y="124">${format(contributedTo)}</text>
-          <text x="465" y="166">${format(allTimeContributions)}</text>
+          <text x="465" y="124">${format(contributions)}</text>
+          <text x="465" y="166">${format(contributedTo)}</text>
         </g>
 
       </g>
