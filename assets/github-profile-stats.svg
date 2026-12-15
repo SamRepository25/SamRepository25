@@ -1,21 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="356" height="215" viewBox="0 0 356 215" role="img" aria-labelledby="title">
-<title id="title">B SIMAK AHMED's GitHub Stats</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="356" height="215" viewBox="0 0 356 215" role="img" aria-labelledby="stats-title">
+<title id="stats-title">SamRepository25's GitHub Stats</title>
 <rect width="356" height="215" rx="7" fill="#0d1117"/>
 <text x="56" y="39" fill="#70a5fd" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700">B SIMAK AHMED's GitHub Stats</text>
 <g font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#39c5b4">
-<g fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M65 64l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/>
-<path d="M64 94a8 8 0 1 1-2.2 5.5M60 94v5h5M64 99l4 4"/>
-<path d="M62 122l-3 3 3 3M70 122l3 3-3 3M67 120l-2 10"/>
-<circle cx="65" cy="151" r="8"/><path d="M65 146v6M65 155v.2"/>
-<path d="M60 175h10v13l-5-3-5 3z"/>
-</g>
-<text x="84" y="77">Total Stars Earned:</text>
-<text x="84" y="106">Total Commits (last year):</text>
-<text x="84" y="135">Total PRs:</text>
-<text x="84" y="164">Total Issues:</text>
-<text x="84" y="193">Contributed to (last year):</text>
+  <g fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M65 64l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/>
+    <path d="M64 94a8 8 0 1 1-2.2 5.5M60 94v5h5M64 99l4 4"/>
+    <path d="M62 122l-3 3 3 3M70 122l3 3-3 3M67 120l-2 10"/>
+    <circle cx="65" cy="151" r="8"/><path d="M65 146v6M65 155v.2"/>
+    <path d="M60 175h10v13l-5-3-5 3z"/>
+  </g>
+  <text x="84" y="77">Total Stars Earned:</text>
+  <text x="84" y="106">Total Commits (last year):</text>
+  <text x="84" y="135">Total PRs:</text>
+  <text x="84" y="164">Total Issues:</text>
+  <text x="84" y="193">Contributed to (last year):</text>
 </g>
 <g font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#39c5b4" text-anchor="end">
-<text x="339" y="77">8</text><text x="339" y="106">1.3k</text><text x="339" y="135">187</text><text x="339" y="164">1</text><text x="339" y="193">10</text>
+  <text x="339" y="77">8</text>
+  <text x="339" y="106">1.1k</text>
+  <text x="339" y="135">194</text>
+  <text x="339" y="164">1</text>
+  <text x="339" y="193">10</text>
 </g></svg>
