@@ -135,7 +135,7 @@ Cybersecurity Intelligence Assistant Bot
 
 <br/>
 
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=SamRepository25&theme=tokyonight&hide_border=true&background=0d1117" />
+<img src="assets/github-streak-stats.svg" alt="GitHub streak statistics" width="495" />
 
 </div>
 
