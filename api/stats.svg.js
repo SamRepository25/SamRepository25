@@ -133,10 +133,10 @@ export default async function handler(req, res) {
     <svg xmlns="http://www.w3.org/2000/svg" width="563" height="241" viewBox="0 0 563 241"
          role="img" aria-label="B SIMAK AHMED's live GitHub statistics">
       <rect x="0.75" y="0.75" width="561.5" height="239.5" rx="5"
-            fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+            fill="#0d1117" stroke="#0d1117" stroke-width="1.5"/>
       <g font-family="Arial, Helvetica, sans-serif">
-        <text x="31" y="42" font-size="21" font-weight="700" fill="#4183d7">B SIMAK AHMED&#39;s GitHub Stats</text>
-        <g fill="#434d58" font-size="17" font-weight="700">
+        <text x="31" y="42" font-size="21" font-weight="700" fill="#70a5fd">B SIMAK AHMED&#39;s GitHub Stats</text>
+        <g fill="#a9b1d6" font-size="17" font-weight="700">
           <text x="31" y="82">Total Stars Earned:</text>
           <text x="31" y="114">Total Commits (last year):</text>
           <text x="31" y="146">Total PRs:</text>
@@ -148,11 +148,11 @@ export default async function handler(req, res) {
           <text x="280" y="178">${format(totalIssues)}</text>
           <text x="280" y="210">${format(contributedTo)}</text>
         </g>
-        <circle cx="444" cy="137" r="51" fill="none" stroke="#dce8f8" stroke-width="7"/>
-        <circle cx="444" cy="137" r="51" fill="none" stroke="#5595e8" stroke-width="7"
+        <circle cx="444" cy="137" r="51" fill="none" stroke="#292e42" stroke-width="7"/>
+        <circle cx="444" cy="137" r="51" fill="none" stroke="#7aa2f7" stroke-width="7"
                 stroke-linecap="round" stroke-dasharray="160 321"
                 transform="rotate(-90 444 137)"/>
-        <text x="444" y="148" text-anchor="middle" font-size="29" font-weight="700" fill="#434d58">B</text>
+        <text x="444" y="148" text-anchor="middle" font-size="29" font-weight="700" fill="#c0caf5">B</text>
       </g>
     </svg>`;
 
