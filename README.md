@@ -1,182 +1,193 @@
-<!-- ===================== HEADER BANNER ===================== -->
-<div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0078D4,50:00B4D8,100:7B2FF7&height=240&section=header&text=B%20SIMAK%20AHMED&fontSize=58&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Cloud%20%7C%20IT%20Infrastructure%20%7C%20Networking%20%7C%20Cybersecurity&descSize=18&descAlignY=58" alt="header banner" width="100%"/>
+export default async function handler(req, res) {
+  const token = process.env.GH_STATS_TOKEN;
 
-<!-- Typing animation -->
-<a href="https://codeforgedev.vercel.app/">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00B4D8&center=true&vCenter=true&width=700&lines=Hi+there!+%F0%9F%91%8B+I'm+Simak;CSE+Student+%7C+Cloud+%26+IT+Infrastructure+Enthusiast;Exploring+Microsoft+Azure+%26+Microsoft+365;Learning+Networking+%26+Cybersecurity;Building+skills+for+Cloud+%26+IT+Operations" alt="Typing SVG" />
-</a>
+  if (!token) {
+    return res.status(500).send("GitHub token is missing");
+  }
 
-<br/>
+  async function github(query, variables = {}) {
+    const response = await fetch("https://api.github.com/graphql", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ query, variables }),
+    });
 
-![Profile Views](https://komarev.com/ghpvc/?username=SamRepository25&label=Profile%20Views&color=0078D4&style=for-the-badge)
-![Followers](https://img.shields.io/github/followers/SamRepository25?label=Followers&style=for-the-badge&logo=github&color=7B2FF7)
-![Repos](https://img.shields.io/badge/Location-India-FF9933?style=for-the-badge&logo=googlemaps&logoColor=white)
+    const result = await response.json();
 
-</div>
+    if (!response.ok || result.errors) {
+      throw new Error("GitHub API request failed");
+    }
 
----
+    return result.data;
+  }
 
-## 👨‍💻 About Me
+  try {
+    const now = new Date();
+    const yearAgo = new Date(now);
+    yearAgo.setUTCDate(yearAgo.getUTCDate() - 365);
 
-<table>
-<tr>
-<td>
+    const baseQuery = `
+      query {
+        viewer {
+          createdAt
+          contributionsCollection(from: "${yearAgo.toISOString()}", to: "${now.toISOString()}") {
+            totalCommitContributions
+            commitContributionsByRepository(maxRepositories: 100) {
+              repository { nameWithOwner }
+            }
+          }
+        }
+      }
+    `;
 
-🎓 **Computer Science & Engineering Student**
+    const base = await github(baseQuery);
+    const viewer = base.viewer;
+    const commits =
+      viewer.contributionsCollection.totalCommitContributions;
 
-☁️ Passionate about **Cloud Computing & IT Infrastructure**
+    const repos = new Set(
+      viewer.contributionsCollection.commitContributionsByRepository
+        .map(item => item.repository.nameWithOwner)
+    );
 
-🌐 Learning **Networking, System Administration & Cybersecurity**
+    // Collect repositories from PRs, issues and reviews.
+    const contributionQuery = `
+      query($from: DateTime!, $to: DateTime!, $after: String) {
+        viewer {
+          contributionsCollection(from: $from, to: $to) {
+            pullRequestContributions(first: 100, after: $after) {
+              nodes { repository { nameWithOwner } }
+              pageInfo { hasNextPage endCursor }
+            }
+            issueContributions(first: 100, after: $after) {
+              nodes { repository { nameWithOwner } }
+              pageInfo { hasNextPage endCursor }
+            }
+            pullRequestReviewContributions(first: 100, after: $after) {
+              nodes { repository { nameWithOwner } }
+              pageInfo { hasNextPage endCursor }
+            }
+          }
+        }
+      }
+    `;
 
-🔐 Interested in **Identity & Access Management (IAM)**
+    for (const field of [
+      "pullRequestContributions",
+      "issueContributions",
+      "pullRequestReviewContributions"
+    ]) {
+      let after = null;
+      let hasNextPage = true;
 
-📍 Based in **India**
+      while (hasNextPage) {
+        const data = await github(contributionQuery, {
+          from: yearAgo.toISOString(),
+          to: now.toISOString(),
+          after
+        });
 
-</td>
-</tr>
-</table>
+        const connection =
+          data.viewer.contributionsCollection[field];
 
----
+        connection.nodes.forEach(item => {
+          repos.add(item.repository.nameWithOwner);
+        });
 
-## 🚀 Currently Exploring
+        hasNextPage = connection.pageInfo.hasNextPage;
+        after = connection.pageInfo.endCursor;
+      }
+    }
 
-<div align="center">
+    // Sum contribution totals for every calendar year since account creation.
+    let allTimeContributions = 0;
+    const firstYear = new Date(viewer.createdAt).getUTCFullYear();
 
-| ☁️ Cloud | 🖥️ Infrastructure | 🌐 Networking | 🔐 Security | 👥 Identity | 🏢 Productivity |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| Microsoft Azure | System Administration | Network Administration | Cybersecurity | IAM | Microsoft 365 Admin |
+    for (let year = firstYear; year <= now.getUTCFullYear(); year++) {
+      const from = new Date(Date.UTC(year, 0, 1));
+      const to = new Date(Date.UTC(year, 11, 31, 23, 59, 59));
 
-</div>
+      const start = new Date(
+        Math.max(from.getTime(), new Date(viewer.createdAt).getTime())
+      );
 
----
+      const end = new Date(Math.min(to.getTime(), now.getTime()));
 
-## 🛠️ Tech Stack & Tools
+      const yearlyQuery = `
+        query($from: DateTime!, $to: DateTime!) {
+          viewer {
+            contributionsCollection(from: $from, to: $to) {
+              contributionCalendar {
+                totalContributions
+              }
+            }
+          }
+        }
+      `;
 
-### ☁️ Cloud Computing
-![Azure](https://img.shields.io/badge/Microsoft_Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
-![Azure VM](https://img.shields.io/badge/Azure_Virtual_Machines-0089D6?style=for-the-badge&logo=microsoftazure&logoColor=white)
-![Azure Storage](https://img.shields.io/badge/Azure_Storage-005BA1?style=for-the-badge&logo=microsoftazure&logoColor=white)
-![Azure Networking](https://img.shields.io/badge/Azure_Networking-00B4D8?style=for-the-badge&logo=microsoftazure&logoColor=white)
+      const data = await github(yearlyQuery, {
+        from: start.toISOString(),
+        to: end.toISOString()
+      });
 
-### 🌐 Networking
-![Cisco](https://img.shields.io/badge/Cisco_Packet_Tracer-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white)
-![TCP/IP](https://img.shields.io/badge/TCP%2FIP-2C3E50?style=for-the-badge&logo=wireshark&logoColor=white)
-![Routing](https://img.shields.io/badge/Routing_%26_Switching-0A66C2?style=for-the-badge&logo=cisco&logoColor=white)
+      allTimeContributions +=
+        data.viewer.contributionsCollection.contributionCalendar
+          .totalContributions;
+    }
 
-### 🖥️ Operating Systems & Infrastructure
-![Windows 11](https://img.shields.io/badge/Windows_11-0078D4?style=for-the-badge&logo=windows11&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
-![Microsoft 365](https://img.shields.io/badge/Microsoft_365-D83B01?style=for-the-badge&logo=microsoft365&logoColor=white)
+    const contributedTo = repos.size;
 
-### 🔐 Security
-![Cybersecurity](https://img.shields.io/badge/Cybersecurity-C0392B?style=for-the-badge&logo=kalilinux&logoColor=white)
-![Vulnerability Mgmt](https://img.shields.io/badge/Vulnerability_Management-8E44AD?style=for-the-badge&logo=hackthebox&logoColor=white)
-![Access Control](https://img.shields.io/badge/Access_Control-2ECC71?style=for-the-badge&logo=auth0&logoColor=white)
+    const number = value =>
+      value.toLocaleString("en-US");
 
-### 🧰 Tools & Platforms
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)
-![Azure Portal](https://img.shields.io/badge/Azure_Portal-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
+    const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="495" height="195" viewBox="0 0 495 195">
+      <rect x="0.5" y="0.5" width="494" height="194"
+            rx="5" fill="#0d1117" stroke="#30363d"/>
 
----
+      <text x="25" y="35" fill="#70a5fd"
+            font-family="Arial,sans-serif"
+            font-size="18" font-weight="600">
+        GitHub Stats
+      </text>
 
-## 📂 Featured Projects
+      <g font-family="Arial,sans-serif" fill="#c9d1d9">
+        <text x="25" y="75" font-size="13">
+          Total Commits (last year)
+        </text>
+        <text x="465" y="75" text-anchor="end"
+              font-size="14" font-weight="600" fill="#70a5fd">
+          ${number(commits)}
+        </text>
 
-<div align="center">
+        <text x="25" y="115" font-size="13">
+          Contributed to (last year)
+        </text>
+        <text x="465" y="115" text-anchor="end"
+              font-size="14" font-weight="600" fill="#70a5fd">
+          ${number(contributedTo)}
+        </text>
 
-<table>
-<tr>
-<td align="center" width="33%">
+        <text x="25" y="155" font-size="13">
+          Total Contributions (all time)
+        </text>
+        <text x="465" y="155" text-anchor="end"
+              font-size="14" font-weight="600" fill="#70a5fd">
+          ${number(allTimeContributions)}
+        </text>
+      </g>
+    </svg>`;
 
-### 🖥️ Linux System Monitor
-System resource monitoring tool
+    res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(200).send(svg);
 
-[![Repo](https://img.shields.io/badge/View_Repo-181717?style=for-the-badge&logo=github)](https://github.com/SamRepository25/Linux-System-Monitor)
-
-</td>
-<td align="center" width="33%">
-
-### 🔍 VSAT
-Vulnerability & Security Assessment Tracker
-
-[![Repo](https://img.shields.io/badge/View_Repo-181717?style=for-the-badge&logo=github)](https://github.com/SamRepository25/Vulnerability-Security-Assessment-Tracker)
-
-</td>
-<td align="center" width="33%">
-
-### 🤖 ThreatScope
-Cybersecurity Intelligence Assistant Bot
-
-[![Repo](https://img.shields.io/badge/View_Repo-181717?style=for-the-badge&logo=github)](https://github.com/SamRepository25/ThreatScope)
-
-</td>
-</tr>
-</table>
-
-</div>
-
----
-
-## 📊 GitHub Stats
-
-<div align="center">
-
-<img height="180" src="https://github-readme-stats.vercel.app/api?username=SamRepository25&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" />
-<img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SamRepository25&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" />
-
-<br/>
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=SamRepository25&theme=tokyonight&hide_border=true&background=0d1117" />
-
-</div>
-
----
-
-## 🎯 Career Interests
-
-<div align="center">
-
-| Role | Focus |
-|:---|:---|
-| ☁️ **Cloud Administrator** | Azure resources, VMs, storage, networking |
-| 🖥️ **System Administrator** | Windows & Linux servers, user management |
-| 🌐 **Network Administrator** | Routing, switching, troubleshooting |
-| 🔐 **Identity & Access Administrator** | IAM, access control, permissions |
-| 🏢 **IT Operations Analyst** | Monitoring, support, process improvement |
-| 💻 **Cloud Support Engineer** | Troubleshooting cloud issues |
-
-</div>
-
----
-
-## 🏁 Goals
-
-- ✅ Gain practical experience in cloud infrastructure and administration
-- ✅ Develop strong networking and troubleshooting skills
-- ✅ Explore Microsoft Azure and enterprise IT environments
-- ✅ Understand cybersecurity and infrastructure management
-- ✅ Build a career in Cloud Computing and IT Operations
-
----
-
-## 📫 Connect With Me
-
-<div align="center">
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-CodeForgeDev-7B2FF7?style=for-the-badge&logo=vercel&logoColor=white)](https://codeforgedev.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-B_SIMAK_AHMED-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/simakahmed)
-[![Email](https://img.shields.io/badge/Email-simakahmed@outlook.com-0078D4?style=for-the-badge&logo=microsoftoutlook&logoColor=white)](mailto:simakahmed@outlook.com)
-[![GitHub](https://img.shields.io/badge/GitHub-SamRepository25-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SamRepository25)
-
-<br/>
-
-⭐ *Thanks for visiting my profile! Feel free to explore my repositories and connect with me.*
-
-</div>
-
-<!-- ===================== FOOTER ===================== -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7B2FF7,50:00B4D8,100:0078D4&height=120&section=footer" width="100%"/>
+  } catch (error) {
+    return res.status(500).send("Unable to load GitHub statistics");
+  }
+}
