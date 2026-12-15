@@ -120,7 +120,7 @@ Cybersecurity Intelligence Assistant Bot
 </div>
 
 ---
-
+### 📊 GitHub Stats
 <div align="center">
 
 <img src="https://github-live-profile-stats.vercel.app/api/stats.svg" alt="Combined GitHub Stats, Most Used Languages, and Contribution Streaks" width="100%" />
