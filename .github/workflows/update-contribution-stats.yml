@@ -1,0 +1,133 @@
+name: Update GitHub Contribution Stats
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v4
+
+      - name: Update contribution statistics
+        env:
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+          GITHUB_LOGIN: SamRepository25
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+
+          const token = process.env.GH_STATS_TOKEN;
+          const login = process.env.GITHUB_LOGIN;
+          if (!token) {
+            throw new Error("Missing GH_STATS_TOKEN secret. Add a GitHub token with read:user permission.");
+          }
+
+          async function graphql(query, variables = {}) {
+            const response = await fetch("https://api.github.com/graphql", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+                "User-Agent": "profile-contribution-stats"
+              },
+              body: JSON.stringify({ query, variables })
+            });
+            const payload = await response.json();
+            if (!response.ok || payload.errors) {
+              throw new Error(JSON.stringify(payload.errors || payload));
+            }
+            return payload.data;
+          }
+
+          const profile = await graphql(
+            "query($login: String!) { user(login: $login) { createdAt } }",
+            { login }
+          );
+          if (!profile.user) throw new Error(`GitHub user not found: ${login}`);
+
+          const firstYear = new Date(profile.user.createdAt).getUTCFullYear();
+          const now = new Date();
+          const currentYear = now.getUTCFullYear();
+          let totalContributions = 0;
+          const contributedRepositories = new Set();
+
+          const yearlyQuery = `
+            query($login: String!, $from: DateTime!, $to: DateTime!) {
+              user(login: $login) {
+                contributionsCollection(from: $from, to: $to) {
+                  contributionCalendar { totalContributions }
+                  commitContributionsByRepository(maxRepositories: 100) {
+                    repository { nameWithOwner }
+                  }
+                  issueContributionsByRepository(maxRepositories: 100) {
+                    repository { nameWithOwner }
+                  }
+                  pullRequestContributionsByRepository(maxRepositories: 100) {
+                    repository { nameWithOwner }
+                  }
+                  repositoryContributions(first: 100) {
+                    nodes { repository { nameWithOwner } }
+                  }
+                }
+              }
+            }
+          `;
+
+          for (let year = firstYear; year <= currentYear; year++) {
+            const from = `${year}-01-01T00:00:00Z`;
+            const to = year === currentYear
+              ? now.toISOString()
+              : `${year}-12-31T23:59:59Z`;
+            const data = await graphql(yearlyQuery, { login, from, to });
+            const collection = data.user.contributionsCollection;
+            totalContributions += collection.contributionCalendar.totalContributions;
+
+            for (const key of [
+              "commitContributionsByRepository",
+              "issueContributionsByRepository",
+              "pullRequestContributionsByRepository"
+            ]) {
+              for (const item of collection[key]) {
+                contributedRepositories.add(item.repository.nameWithOwner);
+              }
+            }
+            for (const item of collection.repositoryContributions.nodes) {
+              contributedRepositories.add(item.repository.nameWithOwner);
+            }
+          }
+
+          const startMarker = "<!-- CONTRIBUTION_STATS_START -->";
+          const endMarker = "<!-- CONTRIBUTION_STATS_END -->";
+          const readme = fs.readFileSync("README.md", "utf8");
+          const start = readme.indexOf(startMarker);
+          const end = readme.indexOf(endMarker);
+          if (start === -1 || end === -1 || end <= start) {
+            throw new Error("Contribution statistics markers were not found in README.md.");
+          }
+
+          const contributionBadge = `![Total Contributions](https://img.shields.io/badge/Total_Contributions-${encodeURIComponent(totalContributions.toLocaleString("en-US"))}-0078D4?style=for-the-badge&logo=github&logoColor=white)`;
+          const repositoriesBadge = `![Repositories Contributed To](https://img.shields.io/badge/Repositories_Contributed_To-${contributedRepositories.size}-7B2FF7?style=for-the-badge&logo=github&logoColor=white)`;
+          const replacement = `${startMarker}\n${contributionBadge}\n${repositoriesBadge}\n${endMarker}`;
+          const nextReadme = readme.slice(0, start) + replacement + readme.slice(end + endMarker.length);
+          fs.writeFileSync("README.md", nextReadme);
+          console.log(`Updated stats: ${totalContributions} contributions across ${contributedRepositories.size} contributed repositories.`);
+          NODE
+
+      - name: Commit updated statistics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "Statistics are already up to date."
+            exit 0
+          fi
+          git commit -m "chore: update GitHub contribution statistics"
+          git push
