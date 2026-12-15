@@ -38,19 +38,6 @@ export default async function handler(req, res) {
     const from = yearAgo.toISOString();
     const to = now.toISOString();
 
-    // Get account creation date.
-    const accountData = await github(`
-      query {
-        viewer {
-          createdAt
-        }
-      }
-    `);
-
-    const firstYear = new Date(
-      accountData.viewer.createdAt
-    ).getUTCFullYear();
-
     // Last 365 days: total commits and commit repositories.
     const commitQuery = `
       query($from: DateTime!, $to: DateTime!) {
