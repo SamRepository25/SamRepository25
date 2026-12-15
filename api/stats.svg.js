@@ -121,7 +121,7 @@ export default async function handler(req, res) {
       }
     }
 
-    // Pull requests use pullRequest.repository.
+    // Pull requests.
     await collectRepositories(
       "pullRequestContributions",
       `
@@ -134,7 +134,7 @@ export default async function handler(req, res) {
       item => item.pullRequest?.repository?.nameWithOwner
     );
 
-    // Issues use issue.repository.
+    // Issues.
     await collectRepositories(
       "issueContributions",
       `
@@ -147,7 +147,7 @@ export default async function handler(req, res) {
       item => item.issue?.repository?.nameWithOwner
     );
 
-    // Reviews expose repository directly.
+    // Pull request reviews.
     await collectRepositories(
       "pullRequestReviewContributions",
       `
@@ -158,7 +158,7 @@ export default async function handler(req, res) {
       item => item.repository?.nameWithOwner
     );
 
-    // Created repositories expose repository directly.
+    // Created repositories.
     await collectRepositories(
       "repositoryContributions",
       `
@@ -212,44 +212,48 @@ export default async function handler(req, res) {
 
     const format = value => value.toLocaleString("en-US");
 
-    // Tokyo Night design.
+    // Tokyo Night GitHub Stats card.
     const svg = `
     <svg xmlns="http://www.w3.org/2000/svg"
          width="495" height="195" viewBox="0 0 495 195">
 
+      <defs>
+        <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1a1b27"/>
+          <stop offset="100%" stop-color="#161925"/>
+        </linearGradient>
+      </defs>
+
       <rect x="0.5" y="0.5" width="494" height="194"
-            rx="5" fill="#0d1117" stroke="#30363d"/>
+            rx="4.5" fill="url(#card)" stroke="#1a1b27"/>
 
-      <text x="25" y="35" fill="#70a5fd"
-            font-family="Arial,sans-serif"
-            font-size="18" font-weight="600">
-        GitHub Stats
-      </text>
+      <g font-family="Segoe UI, Arial, sans-serif">
 
-      <g font-family="Arial,sans-serif" fill="#c9d1d9">
-        <text x="25" y="75" font-size="13">
-          Total Commits (last year)
-        </text>
-        <text x="465" y="75" text-anchor="end"
-              font-size="14" font-weight="600" fill="#70a5fd">
-          ${format(commits)}
-        </text>
+        <text x="25" y="34" font-size="18" font-weight="600"
+              fill="#70a5fd">GitHub Stats</text>
 
-        <text x="25" y="115" font-size="13">
-          Contributed to (last year)
-        </text>
-        <text x="465" y="115" text-anchor="end"
-              font-size="14" font-weight="600" fill="#70a5fd">
-          ${format(contributedTo)}
-        </text>
+        <path d="M25 49 H470"
+              stroke="#292e42" stroke-width="1"/>
 
-        <text x="25" y="155" font-size="13">
-          Total Contributions (all time)
-        </text>
-        <text x="465" y="155" text-anchor="end"
-              font-size="14" font-weight="600" fill="#70a5fd">
-          ${format(allTimeContributions)}
-        </text>
+        <g fill="#bf91f3">
+          <text x="27" y="83" font-size="17">▤</text>
+          <text x="27" y="125" font-size="17">⌘</text>
+          <text x="27" y="167" font-size="17">◷</text>
+        </g>
+
+        <g fill="#a9b1d6" font-size="13">
+          <text x="55" y="82">Total Commits (last year)</text>
+          <text x="55" y="124">Contributed to (last year)</text>
+          <text x="55" y="166">Total Contributions (all time)</text>
+        </g>
+
+        <g fill="#70a5fd" font-size="14" font-weight="600"
+           text-anchor="end">
+          <text x="465" y="82">${format(commits)}</text>
+          <text x="465" y="124">${format(contributedTo)}</text>
+          <text x="465" y="166">${format(allTimeContributions)}</text>
+        </g>
+
       </g>
     </svg>`;
 
