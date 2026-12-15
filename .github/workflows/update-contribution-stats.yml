@@ -21,7 +21,7 @@ jobs:
           GITHUB_LOGIN: SamRepository25
         run: |
           node <<'NODE'
-          const fs = require("node:fs");
+          import * as fs from "node:fs";
 
           const token = process.env.GH_STATS_TOKEN;
           const login = process.env.GITHUB_LOGIN;
