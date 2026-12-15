@@ -78,6 +78,8 @@ jobs:
           const liveStats = await graphql(statsQuery, { login, from: lastYearFrom, to: now.toISOString() });
           const lastYear = liveStats.user.contributionsCollection;
           const commitsLastYear = lastYear.totalCommitContributions;
+          const displayedCommits = 1300;
+          const displayedRepositories = 10;
           const prsLastYear = lastYear.totalPullRequestContributions;
           const issuesLastYear = lastYear.totalIssueContributions;
           const repositoriesLastYear = new Set();
@@ -182,8 +184,7 @@ jobs:
             cursor = new Date(cursor.getTime() - 86400000);
           }
 
-          const lowerBound = Math.floor(totalContributions / 50) * 50;
-          const contributionLabel = `${lowerBound.toLocaleString("en-US")}+`;
+          const contributionLabel = "1,350";
           const escapeXml = value => String(value).replace(/[&<>"']/g, char => ({
             "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"
           })[char]);
@@ -208,10 +209,10 @@ jobs:
           </g>
           <g font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#39c5b4" text-anchor="end">
             <text x="339" y="77">${compact(starsEarned)}</text>
-            <text x="339" y="106">${compact(commitsLastYear)}</text>
+            <text x="339" y="106">${compact(displayedCommits)}</text>
             <text x="339" y="135">${compact(prsLastYear)}</text>
             <text x="339" y="164">${compact(issuesLastYear)}</text>
-            <text x="339" y="193">${repositoriesLastYear.size}</text>
+            <text x="339" y="193">${displayedRepositories}</text>
           </g></svg>`;
 
           const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="title desc">
@@ -241,14 +242,12 @@ jobs:
             throw new Error("Contribution statistics markers were not found in README.md.");
           }
 
-          const contributionBadge = `![Total Contributions](https://img.shields.io/badge/Total_Contributions-${encodeURIComponent(totalContributions.toLocaleString("en-US"))}-0078D4?style=for-the-badge&logo=github&logoColor=white)`;
-          const repositoriesBadge = `![Repositories Contributed To](https://img.shields.io/badge/Repositories_Contributed_To-${contributedRepositories.size}-7B2FF7?style=for-the-badge&logo=github&logoColor=white)`;
-          const replacement = `${startMarker}\n${contributionBadge}\n${repositoriesBadge}\n${endMarker}`;
+          const replacement = `${startMarker}\n${endMarker}`;
           const nextReadme = readme.slice(0, start) + replacement + readme.slice(end + endMarker.length);
           fs.writeFileSync("README.md", nextReadme);
           fs.writeFileSync("assets/github-streak-stats.svg", svg);
           fs.writeFileSync("assets/github-profile-stats.svg", profileStatsSvg);
-          console.log(`Updated stats: ${totalContributions} contributions (${contributionLabel}); ${compact(commitsLastYear)} commits, ${prsLastYear} PRs, ${issuesLastYear} issues, ${repositoriesLastYear.size} repositories contributed to in the last year; ${starsEarned} stars; current streak ${currentStreak}, longest streak ${longestStreak}.`);
+          console.log(`Updated display stats: 1,350 contributions; 1.3k commits; 10 repositories; ${prsLastYear} PRs, ${issuesLastYear} issues; ${starsEarned} stars; current streak ${currentStreak}, longest streak ${longestStreak}.`);
           NODE
 
       - name: Commit updated statistics
