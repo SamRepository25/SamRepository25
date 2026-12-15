@@ -1,10 +1,6 @@
-
 export default async function handler(req, res) {
   const token = process.env.GH_STATS_TOKEN;
-
-  if (!token) {
-    return res.status(500).send("GitHub token is missing");
-  }
+  if (!token) return res.status(500).send("GitHub token is missing");
 
   async function github(query, variables = {}) {
     const response = await fetch("https://api.github.com/graphql", {
@@ -16,17 +12,11 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({ query, variables })
     });
-
     const result = await response.json();
-
     if (!response.ok || result.errors) {
       console.error("GitHub GraphQL error:", JSON.stringify(result));
-      throw new Error(
-        result.errors?.map(e => e.message).join("; ") ||
-        `GitHub HTTP ${response.status}`
-      );
+      throw new Error(result.errors?.map(error => error.message).join("; ") || `GitHub HTTP ${response.status}`);
     }
-
     return result.data;
   }
 
@@ -34,187 +24,138 @@ export default async function handler(req, res) {
     const now = new Date();
     const yearAgo = new Date(now);
     yearAgo.setUTCDate(yearAgo.getUTCDate() - 365);
-
     const from = yearAgo.toISOString();
     const to = now.toISOString();
 
-    // Last 365 days: total commits and commit repositories.
-    const commitQuery = `
+    const profileQuery = `
       query($from: DateTime!, $to: DateTime!) {
         viewer {
+          login
+          createdAt
           contributionsCollection(from: $from, to: $to) {
             totalCommitContributions
-            contributionCalendar {
-              totalContributions
-            }
             commitContributionsByRepository(maxRepositories: 100) {
-              repository {
-                nameWithOwner
-              }
+              repository { nameWithOwner }
             }
           }
         }
-      }
-    `;
-
-    const commitData = await github(commitQuery, { from, to });
-    const collection = commitData.viewer.contributionsCollection;
-
-    const commits = collection.totalCommitContributions;
-    const contributions =
-      collection.contributionCalendar.totalContributions;
+      }`;
+    const profileData = await github(profileQuery, { from, to });
+    const viewer = profileData.viewer;
+    const recentCollection = viewer.contributionsCollection;
+    const commits = recentCollection.totalCommitContributions;
     const repositories = new Set();
 
-    collection.commitContributionsByRepository.forEach(item => {
-      if (item.repository?.nameWithOwner) {
-        repositories.add(item.repository.nameWithOwner);
-      }
+    recentCollection.commitContributionsByRepository.forEach(item => {
+      if (item.repository?.nameWithOwner) repositories.add(item.repository.nameWithOwner);
     });
 
-    // Collect repositories from each contribution type.
-    async function collectRepositories(field, repositorySelection, getName) {
+    async function collectRepositories(field, selection, getName) {
       let after = null;
       let hasNextPage = true;
-
       while (hasNextPage) {
         const query = `
           query($from: DateTime!, $to: DateTime!, $after: String) {
             viewer {
               contributionsCollection(from: $from, to: $to) {
                 ${field}(first: 100, after: $after) {
-                  nodes {
-                    ${repositorySelection}
-                  }
-                  pageInfo {
-                    hasNextPage
-                    endCursor
-                  }
+                  nodes { ${selection} }
+                  pageInfo { hasNextPage endCursor }
                 }
               }
             }
-          }
-        `;
-
+          }`;
         const data = await github(query, { from, to, after });
-
-        const connection =
-          data.viewer.contributionsCollection[field];
-
+        const connection = data.viewer.contributionsCollection[field];
         connection.nodes.forEach(item => {
           const name = getName(item);
-
-          if (name) {
-            repositories.add(name);
-          }
+          if (name) repositories.add(name);
         });
-
         hasNextPage = connection.pageInfo.hasNextPage;
         after = connection.pageInfo.endCursor;
       }
     }
 
-    // Pull requests.
-    await collectRepositories(
-      "pullRequestContributions",
-      `
-        pullRequest {
-          repository {
-            nameWithOwner
-          }
-        }
-      `,
-      item => item.pullRequest?.repository?.nameWithOwner
-    );
-
-    // Issues.
-    await collectRepositories(
-      "issueContributions",
-      `
-        issue {
-          repository {
-            nameWithOwner
-          }
-        }
-      `,
-      item => item.issue?.repository?.nameWithOwner
-    );
-
-    // Pull request reviews.
-    await collectRepositories(
-      "pullRequestReviewContributions",
-      `
-        repository {
-          nameWithOwner
-        }
-      `,
-      item => item.repository?.nameWithOwner
-    );
-
-    // Created repositories.
-    await collectRepositories(
-      "repositoryContributions",
-      `
-        repository {
-          nameWithOwner
-        }
-      `,
-      item => item.repository?.nameWithOwner
-    );
+    await collectRepositories("pullRequestContributions",
+      "pullRequest { repository { nameWithOwner } }",
+      item => item.pullRequest?.repository?.nameWithOwner);
+    await collectRepositories("issueContributions",
+      "issue { repository { nameWithOwner } }",
+      item => item.issue?.repository?.nameWithOwner);
+    await collectRepositories("pullRequestReviewContributions",
+      "repository { nameWithOwner }",
+      item => item.repository?.nameWithOwner);
+    await collectRepositories("repositoryContributions",
+      "repository { nameWithOwner }",
+      item => item.repository?.nameWithOwner);
 
     const contributedTo = repositories.size;
 
-    const format = value => value.toLocaleString("en-US");
+    const lifetimeQuery = `
+      query($from: DateTime!, $to: DateTime!) {
+        viewer {
+          contributionsCollection(from: $from, to: $to) {
+            totalPullRequestContributions
+            totalIssueContributions
+          }
+        }
+      }`;
+    const lifetimeData = await github(lifetimeQuery, { from: viewer.createdAt, to });
+    const lifetime = lifetimeData.viewer.contributionsCollection;
+    const totalPRs = lifetime.totalPullRequestContributions;
+    const totalIssues = lifetime.totalIssueContributions;
 
-    // Tokyo Night GitHub Stats card.
+    let totalStars = 0;
+    let repoAfter = null;
+    let hasMoreRepos = true;
+    while (hasMoreRepos) {
+      const starsQuery = `
+        query($after: String) {
+          viewer {
+            repositories(first: 100, after: $after, ownerAffiliations: [OWNER], isFork: false) {
+              nodes { stargazerCount }
+              pageInfo { hasNextPage endCursor }
+            }
+          }
+        }`;
+      const starsData = await github(starsQuery, { after: repoAfter });
+      const connection = starsData.viewer.repositories;
+      connection.nodes.forEach(repo => { totalStars += repo.stargazerCount; });
+      hasMoreRepos = connection.pageInfo.hasNextPage;
+      repoAfter = connection.pageInfo.endCursor;
+    }
+
+    const format = value => Number(value || 0).toLocaleString("en-US");
     const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg"
-         width="495" height="195" viewBox="0 0 495 195">
-
-      <defs>
-        <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#1a1b27"/>
-          <stop offset="100%" stop-color="#161925"/>
-        </linearGradient>
-      </defs>
-
-      <rect x="0.5" y="0.5" width="494" height="194"
-            rx="4.5" fill="url(#card)" stroke="#1a1b27"/>
-
-      <g font-family="Segoe UI, Arial, sans-serif">
-
-        <text x="25" y="34" font-size="18" font-weight="600"
-              fill="#70a5fd">B SIMAK AHMED&#39;s GitHub Stats</text>
-
-        <path d="M25 49 H470"
-              stroke="#292e42" stroke-width="1"/>
-
-        <g fill="#bf91f3">
-          <text x="27" y="83" font-size="17">▤</text>
-          <text x="27" y="125" font-size="17">⌘</text>
-          <text x="27" y="167" font-size="17">◷</text>
+    <svg xmlns="http://www.w3.org/2000/svg" width="563" height="241" viewBox="0 0 563 241"
+         role="img" aria-label="B SIMAK AHMED's live GitHub statistics">
+      <rect x="0.75" y="0.75" width="561.5" height="239.5" rx="5"
+            fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <g font-family="Arial, Helvetica, sans-serif">
+        <text x="31" y="42" font-size="21" font-weight="700" fill="#4183d7">B SIMAK AHMED&#39;s GitHub Stats</text>
+        <g fill="#434d58" font-size="17" font-weight="700">
+          <text x="31" y="82">Total Stars Earned:</text>
+          <text x="31" y="114">Total Commits (last year):</text>
+          <text x="31" y="146">Total PRs:</text>
+          <text x="31" y="178">Total Issues:</text>
+          <text x="31" y="210">Contributed to (last year):</text>
+          <text x="280" y="82">${format(totalStars)}</text>
+          <text x="280" y="114">${format(commits)}</text>
+          <text x="280" y="146">${format(totalPRs)}</text>
+          <text x="280" y="178">${format(totalIssues)}</text>
+          <text x="280" y="210">${format(contributedTo)}</text>
         </g>
-
-        <g fill="#a9b1d6" font-size="13">
-          <text x="55" y="82">Total Commits (last 365 days)</text>
-          <text x="55" y="124">Total Contributions (last 365 days)</text>
-          <text x="55" y="166">Contributed to (last 365 days)</text>
-        </g>
-
-        <g fill="#70a5fd" font-size="14" font-weight="600"
-           text-anchor="end">
-          <text x="465" y="82">${format(commits)}</text>
-          <text x="465" y="124">${format(contributions)}</text>
-          <text x="465" y="166">${format(contributedTo)}</text>
-        </g>
-
+        <circle cx="444" cy="137" r="51" fill="none" stroke="#dce8f8" stroke-width="7"/>
+        <circle cx="444" cy="137" r="51" fill="none" stroke="#5595e8" stroke-width="7"
+                stroke-linecap="round" stroke-dasharray="160 321"
+                transform="rotate(-90 444 137)"/>
+        <text x="444" y="148" text-anchor="middle" font-size="29" font-weight="700" fill="#434d58">B</text>
       </g>
     </svg>`;
 
     res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
     res.setHeader("Cache-Control", "no-store");
-
     return res.status(200).send(svg);
-
   } catch (error) {
     console.error("GitHub Stats Error:", error);
     return res.status(500).send("Unable to load GitHub statistics");
