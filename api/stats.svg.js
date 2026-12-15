@@ -51,14 +51,16 @@ export default async function handler(req, res) {
       accountData.viewer.createdAt
     ).getUTCFullYear();
 
-    // Last 365 days: commits.
+    // Last 365 days: total commits and commit repositories.
     const commitQuery = `
       query($from: DateTime!, $to: DateTime!) {
         viewer {
           contributionsCollection(from: $from, to: $to) {
             totalCommitContributions
             commitContributionsByRepository(maxRepositories: 100) {
-              repository { nameWithOwner }
+              repository {
+                nameWithOwner
+              }
             }
           }
         }
@@ -72,11 +74,13 @@ export default async function handler(req, res) {
     const repositories = new Set();
 
     collection.commitContributionsByRepository.forEach(item => {
-      repositories.add(item.repository.nameWithOwner);
+      if (item.repository?.nameWithOwner) {
+        repositories.add(item.repository.nameWithOwner);
+      }
     });
 
-    // Collect distinct repositories from other contribution types.
-    async function collectRepositories(field) {
+    // Collect repositories from each contribution type.
+    async function collectRepositories(field, repositorySelection, getName) {
       let after = null;
       let hasNextPage = true;
 
@@ -87,7 +91,7 @@ export default async function handler(req, res) {
               contributionsCollection(from: $from, to: $to) {
                 ${field}(first: 100, after: $after) {
                   nodes {
-                    repository { nameWithOwner }
+                    ${repositorySelection}
                   }
                   pageInfo {
                     hasNextPage
@@ -100,11 +104,16 @@ export default async function handler(req, res) {
         `;
 
         const data = await github(query, { from, to, after });
+
         const connection =
           data.viewer.contributionsCollection[field];
 
         connection.nodes.forEach(item => {
-          repositories.add(item.repository.nameWithOwner);
+          const name = getName(item);
+
+          if (name) {
+            repositories.add(name);
+          }
         });
 
         hasNextPage = connection.pageInfo.hasNextPage;
@@ -112,10 +121,53 @@ export default async function handler(req, res) {
       }
     }
 
-    await collectRepositories("pullRequestContributions");
-    await collectRepositories("issueContributions");
-    await collectRepositories("pullRequestReviewContributions");
-    await collectRepositories("repositoryContributions");
+    // Pull requests use pullRequest.repository.
+    await collectRepositories(
+      "pullRequestContributions",
+      `
+        pullRequest {
+          repository {
+            nameWithOwner
+          }
+        }
+      `,
+      item => item.pullRequest?.repository?.nameWithOwner
+    );
+
+    // Issues use issue.repository.
+    await collectRepositories(
+      "issueContributions",
+      `
+        issue {
+          repository {
+            nameWithOwner
+          }
+        }
+      `,
+      item => item.issue?.repository?.nameWithOwner
+    );
+
+    // Reviews expose repository directly.
+    await collectRepositories(
+      "pullRequestReviewContributions",
+      `
+        repository {
+          nameWithOwner
+        }
+      `,
+      item => item.repository?.nameWithOwner
+    );
+
+    // Created repositories expose repository directly.
+    await collectRepositories(
+      "repositoryContributions",
+      `
+        repository {
+          nameWithOwner
+        }
+      `,
+      item => item.repository?.nameWithOwner
+    );
 
     const contributedTo = repositories.size;
 
@@ -134,8 +186,13 @@ export default async function handler(req, res) {
       }
     `;
 
-    for (let year = firstYear; year <= now.getUTCFullYear(); year++) {
+    for (
+      let year = firstYear;
+      year <= now.getUTCFullYear();
+      year++
+    ) {
       const start = new Date(Date.UTC(year, 0, 1));
+
       const end = new Date(
         Math.min(
           Date.UTC(year + 1, 0, 1) - 1000,
