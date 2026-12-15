@@ -84,7 +84,7 @@ jobs:
           }
           for (const item of lastYear.repositoryContributions.nodes) repositoriesLastYear.add(item.repository.nameWithOwner);
           const starsEarned = liveStats.user.repositories.nodes.reduce((sum, repo) => sum + repo.stargazerCount, 0);
-          const compact = value => value >= 1000 ? (Math.floor(value / 100) / 10).toFixed(1).replace(/\\.0$/, "") + "k" : String(value);
+          const compact = value => value >= 1000 ? (Math.floor(value / 100) / 10).toFixed(1).replace(/\.0$/, "") + "k" : String(value);
           let totalContributions = 0;
           const contributedRepositories = new Set();
           const contributionDays = new Map();
