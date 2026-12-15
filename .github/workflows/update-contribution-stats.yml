@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/update-contribution-stats.yml"
 
 permissions:
   contents: write
@@ -15,7 +18,7 @@ jobs:
       - name: Check out profile repository
         uses: actions/checkout@v4
 
-      - name: Update contribution statistics
+      - name: Update contribution statistics and streak card
         env:
           GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
           GITHUB_LOGIN: SamRepository25
@@ -57,12 +60,18 @@ jobs:
           const currentYear = now.getUTCFullYear();
           let totalContributions = 0;
           const contributedRepositories = new Set();
+          const contributionDays = new Map();
 
           const yearlyQuery = `
             query($login: String!, $from: DateTime!, $to: DateTime!) {
               user(login: $login) {
                 contributionsCollection(from: $from, to: $to) {
-                  contributionCalendar { totalContributions }
+                  contributionCalendar {
+                    totalContributions
+                    weeks {
+                      contributionDays { date contributionCount }
+                    }
+                  }
                   commitContributionsByRepository(maxRepositories: 100) {
                     repository { nameWithOwner }
                   }
@@ -89,6 +98,14 @@ jobs:
             const collection = data.user.contributionsCollection;
             totalContributions += collection.contributionCalendar.totalContributions;
 
+            for (const week of collection.contributionCalendar.weeks) {
+              for (const day of week.contributionDays) {
+                if (day.date.startsWith(String(year))) {
+                  contributionDays.set(day.date, day.contributionCount);
+                }
+              }
+            }
+
             for (const key of [
               "commitContributionsByRepository",
               "issueContributionsByRepository",
@@ -102,6 +119,63 @@ jobs:
               contributedRepositories.add(item.repository.nameWithOwner);
             }
           }
+
+          const dates = [...contributionDays.keys()].sort();
+          const activeDates = new Set(dates.filter(date => contributionDays.get(date) > 0));
+          let longestStreak = 0;
+          let runningStreak = 0;
+          let previousDate = null;
+
+          for (const date of dates) {
+            if (activeDates.has(date)) {
+              const currentDate = new Date(`${date}T00:00:00Z`);
+              const previous = previousDate ? new Date(`${previousDate}T00:00:00Z`) : null;
+              const consecutive = previous && (currentDate - previous) === 86400000;
+              runningStreak = consecutive ? runningStreak + 1 : 1;
+              longestStreak = Math.max(longestStreak, runningStreak);
+              previousDate = date;
+            } else {
+              runningStreak = 0;
+              previousDate = date;
+            }
+          }
+
+          const isoDate = date => date.toISOString().slice(0, 10);
+          const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+          const yesterday = new Date(today.getTime() - 86400000);
+          const todayKey = isoDate(today);
+          const yesterdayKey = isoDate(yesterday);
+          let currentStreak = 0;
+          let cursor = activeDates.has(todayKey) ? today : activeDates.has(yesterdayKey) ? yesterday : null;
+
+          while (cursor && activeDates.has(isoDate(cursor))) {
+            currentStreak++;
+            cursor = new Date(cursor.getTime() - 86400000);
+          }
+
+          const lowerBound = Math.floor(totalContributions / 50) * 50;
+          const contributionLabel = `${lowerBound.toLocaleString("en-US")}+`;
+          const escapeXml = value => String(value).replace(/[&<>"']/g, char => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"
+          })[char]);
+
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="title desc">
+          <title id="title">GitHub Streak Stats</title>
+          <desc id="desc">Total contributions, current contribution streak, and longest contribution streak.</desc>
+          <rect x="1" y="1" width="493" height="193" rx="8" fill="#0d1117" stroke="#30363d"/>
+          <text x="247.5" y="31" text-anchor="middle" fill="#70a5fd" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="600">GitHub Streak Stats</text>
+          <line x1="165" y1="48" x2="165" y2="166" stroke="#30363d"/>
+          <line x1="330" y1="48" x2="330" y2="166" stroke="#30363d"/>
+          <g text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">
+          <text x="82.5" y="76" fill="#8b949e" font-size="11">TOTAL CONTRIBUTIONS</text>
+          <text x="82.5" y="119" fill="#70a5fd" font-size="29" font-weight="700">${escapeXml(contributionLabel)}</text>
+          <text x="247.5" y="76" fill="#8b949e" font-size="11">CURRENT STREAK</text>
+          <text x="247.5" y="119" fill="#70a5fd" font-size="29" font-weight="700">${currentStreak} days</text>
+          <text x="412.5" y="76" fill="#8b949e" font-size="11">LONGEST STREAK</text>
+          <text x="412.5" y="119" fill="#70a5fd" font-size="29" font-weight="700">${longestStreak} days</text>
+          <text x="247.5" y="179" fill="#8b949e" font-size="10">Updated automatically from GitHub contribution data</text>
+          </g>
+          </svg>`;
 
           const startMarker = "<!-- CONTRIBUTION_STATS_START -->";
           const endMarker = "<!-- CONTRIBUTION_STATS_END -->";
@@ -117,14 +191,15 @@ jobs:
           const replacement = `${startMarker}\n${contributionBadge}\n${repositoriesBadge}\n${endMarker}`;
           const nextReadme = readme.slice(0, start) + replacement + readme.slice(end + endMarker.length);
           fs.writeFileSync("README.md", nextReadme);
-          console.log(`Updated stats: ${totalContributions} contributions across ${contributedRepositories.size} contributed repositories.`);
+          fs.writeFileSync("assets/github-streak-stats.svg", svg);
+          console.log(`Updated stats: ${totalContributions} contributions (${contributionLabel}) across ${contributedRepositories.size} contributed repositories; current streak ${currentStreak}, longest streak ${longestStreak}.`);
           NODE
 
       - name: Commit updated statistics
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
+          git add README.md assets/github-streak-stats.svg
           if git diff --cached --quiet; then
             echo "Statistics are already up to date."
             exit 0
