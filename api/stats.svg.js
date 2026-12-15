@@ -134,31 +134,70 @@ export default async function handler(req, res) {
 
     const format = value => Number(value || 0).toLocaleString("en-US");
     const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="563" height="273" viewBox="0 0 563 273"
-         role="img" aria-label="B SIMAK AHMED's live GitHub statistics">
-      <rect x="0.75" y="0.75" width="561.5" height="271.5" rx="5"
-            fill="#0d1117" stroke="#0d1117" stroke-width="1.5"/>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520"
+         role="img" aria-label="B SIMAK AHMED's combined GitHub statistics, languages, and streaks">
+      <rect width="1100" height="520" rx="8" fill="#0d1117"/>
       <g font-family="Arial, Helvetica, sans-serif">
-        <text x="31" y="42" font-size="21" font-weight="700" fill="#70a5fd">B SIMAK AHMED&#39;s GitHub Stats</text>
-        <g fill="#a9b1d6" font-size="16" font-weight="700">
-          <text x="31" y="78">Total Stars Earned:</text>
-          <text x="31" y="110">Total Commits (last year):</text>
-          <text x="31" y="142">Total PRs:</text>
-          <text x="31" y="174">Total Issues:</text>
-          <text x="31" y="206">Contributed to (last year):</text>
-          <text x="31" y="238">Total Contributions (last year):</text>
-          <text x="280" y="78">${format(totalStars)}</text>
-          <text x="280" y="110">${format(commits)}</text>
-          <text x="280" y="142">${format(totalPRs)}</text>
-          <text x="280" y="174">${format(totalIssues)}</text>
-          <text x="280" y="206">${format(contributedTo)}</text>
-          <text x="280" y="238">${format(contributions)}</text>
+        <path d="M28 8 H1072" stroke="#30363d"/>
+        <text x="32" y="62" fill="#e6edf3" font-size="27" font-weight="700">📊 GitHub Stats</text>
+        <path d="M28 78 H1072" stroke="#30363d"/>
+
+        <!-- GitHub profile statistics -->
+        <text x="90" y="132" fill="#70a5fd" font-size="20" font-weight="700">B SIMAK AHMED&#39;s GitHub Stats</text>
+        <g fill="#a9b1d6" font-size="15" font-weight="600">
+          <text x="90" y="164">Total Stars Earned:</text>
+          <text x="90" y="196">Total Commits (last year):</text>
+          <text x="90" y="228">Total PRs:</text>
+          <text x="90" y="260">Total Issues:</text>
+          <text x="90" y="292">Contributed to (last year):</text>
+          <text x="90" y="324">Total Contributions (last year):</text>
         </g>
-        <circle cx="444" cy="153" r="51" fill="none" stroke="#292e42" stroke-width="7"/>
-        <circle cx="444" cy="153" r="51" fill="none" stroke="#7aa2f7" stroke-width="7"
-                stroke-linecap="round" stroke-dasharray="160 321"
-                transform="rotate(-90 444 153)"/>
-        <text x="444" y="164" text-anchor="middle" font-size="29" font-weight="700" fill="#c0caf5">B</text>
+        <g fill="#c0caf5" font-size="15" font-weight="600">
+          <text x="356" y="164">${format(totalStars)}</text>
+          <text x="356" y="196">${format(commits)}</text>
+          <text x="356" y="228">${format(totalPRs)}</text>
+          <text x="356" y="260">${format(totalIssues)}</text>
+          <text x="356" y="292">${format(contributedTo)}</text>
+          <text x="356" y="324">${format(contributions)}</text>
+        </g>
+        <circle cx="493" cy="229" r="43" fill="none" stroke="#292e42" stroke-width="7"/>
+        <circle cx="493" cy="229" r="43" fill="none" stroke="#7aa2f7" stroke-width="7"
+                stroke-linecap="round" stroke-dasharray="135 270" transform="rotate(-90 493 229)"/>
+        <text x="493" y="239" text-anchor="middle" fill="#c0caf5" font-size="27" font-weight="700">B</text>
+
+        <!-- Most Used Languages: values from the supplied reference image -->
+        <text x="626" y="153" fill="#7aa2f7" font-size="22" font-weight="700">Most Used Languages</text>
+        <rect x="626" y="178" width="312" height="10" rx="5" fill="#30363d"/>
+        <rect x="626" y="178" width="160" height="10" rx="5" fill="#3178c6"/>
+        <rect x="786" y="178" width="81" height="10" fill="#3572a5"/>
+        <rect x="867" y="178" width="27" height="10" fill="#e34c26"/>
+        <rect x="894" y="178" width="16" height="10" fill="#663399"/>
+        <rect x="910" y="178" width="14" height="10" fill="#2f6792"/>
+        <rect x="924" y="178" width="14" height="10" rx="5" fill="#555555"/>
+        <g font-size="13" fill="#56b6a9">
+          <circle cx="632" cy="218" r="6" fill="#3178c6"/><text x="645" y="222">TypeScript 51.40%</text>
+          <circle cx="632" cy="249" r="6" fill="#3572a5"/><text x="645" y="253">Python 25.90%</text>
+          <circle cx="632" cy="280" r="6" fill="#e34c26"/><text x="645" y="284">HTML 8.72%</text>
+          <circle cx="820" cy="218" r="6" fill="#663399"/><text x="833" y="222">CSS 5.12%</text>
+          <circle cx="820" cy="249" r="6" fill="#2f6792"/><text x="833" y="253">PLpgSQL 4.52%</text>
+          <circle cx="820" cy="280" r="6" fill="#555555"/><text x="833" y="284">C 4.35%</text>
+        </g>
+
+        <!-- Contribution and streak panel; only total changed from 1,361 to 1,391 -->
+        <path d="M445 356 V492 M652 356 V492" stroke="#c9d1d9" stroke-width="1"/>
+        <text x="340" y="414" text-anchor="middle" fill="#7aa2f7" font-size="34" font-weight="700">1,391</text>
+        <text x="340" y="448" text-anchor="middle" fill="#7aa2f7" font-size="17">Total Contributions</text>
+        <text x="340" y="480" text-anchor="middle" fill="#56b6a9" font-size="14">Aug 16, 2025 - Present</text>
+
+        <circle cx="548" cy="414" r="48" fill="none" stroke="#7aa2f7" stroke-width="6"/>
+        <text x="548" y="425" text-anchor="middle" fill="#c792ea" font-size="31" font-weight="700">3</text>
+        <text x="548" y="463" text-anchor="middle" fill="#c792ea" font-size="16" font-weight="700">Current Streak</text>
+        <text x="548" y="490" text-anchor="middle" fill="#56b6a9" font-size="14">Dec 13 - Dec 15</text>
+
+        <text x="756" y="414" text-anchor="middle" fill="#7aa2f7" font-size="34" font-weight="700">13</text>
+        <text x="756" y="448" text-anchor="middle" fill="#7aa2f7" font-size="17">Longest Streak</text>
+        <text x="756" y="480" text-anchor="middle" fill="#56b6a9" font-size="14">Aug 26 - Sep 7</text>
+        <path d="M28 510 H1072" stroke="#30363d"/>
       </g>
     </svg>`;
 
