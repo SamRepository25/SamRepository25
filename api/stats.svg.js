@@ -182,7 +182,7 @@ export default async function handler(req, res) {
 
         <!-- Contribution and streak panel; only total changed from 1,361 to 1,391 -->
         <path d="M445 356 V492 M652 356 V492" stroke="#c9d1d9" stroke-width="1"/>
-        <text x="340" y="414" text-anchor="middle" fill="#7aa2f7" font-size="34" font-weight="700">1,391</text>
+        <text x="340" y="414" text-anchor="middle" fill="#7aa2f7" font-size="34" font-weight="700">${format(contributions)}</text>
         <text x="340" y="448" text-anchor="middle" fill="#7aa2f7" font-size="17">Total Contributions</text>
         <text x="340" y="480" text-anchor="middle" fill="#56b6a9" font-size="14">Aug 16, 2025 - Present</text>
 
