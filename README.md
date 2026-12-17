@@ -55,32 +55,32 @@
 ## 🛠️ Tech Stack & Tools
 
 ### ☁️ Cloud Computing
-![Azure](https://img.shields.io/badge/Microsoft_Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
-![Azure VM](https://img.shields.io/badge/Azure_Virtual_Machines-0089D6?style=for-the-badge&logo=microsoftazure&logoColor=white)
-![Azure Storage](https://img.shields.io/badge/Azure_Storage-005BA1?style=for-the-badge&logo=microsoftazure&logoColor=white)
-![Azure Networking](https://img.shields.io/badge/Azure_Networking-00B4D8?style=for-the-badge&logo=microsoftazure&logoColor=white)
+![Azure](https://img.shields.io/badge/Microsoft_Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white&v=2)
+![Azure VM](https://img.shields.io/badge/Azure_Virtual_Machines-0089D6?style=for-the-badge&logo=microsoftazure&logoColor=white&v=2)
+![Azure Storage](https://img.shields.io/badge/Azure_Storage-005BA1?style=for-the-badge&logo=microsoftazure&logoColor=white&v=2)
+![Azure Networking](https://img.shields.io/badge/Azure_Networking-00B4D8?style=for-the-badge&logo=microsoftazure&logoColor=white&v=2)
 
 ### 🌐 Networking
-![Cisco](https://img.shields.io/badge/Cisco_Packet_Tracer-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white)
-![TCP/IP](https://img.shields.io/badge/TCP%2FIP-2C3E50?style=for-the-badge&logo=wireshark&logoColor=white)
-![Routing](https://img.shields.io/badge/Routing_%26_Switching-0A66C2?style=for-the-badge&logo=cisco&logoColor=white)
+![Cisco](https://img.shields.io/badge/Cisco_Packet_Tracer-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white&v=2)
+![TCP/IP](https://img.shields.io/badge/TCP%2FIP-2C3E50?style=for-the-badge&logo=wireshark&logoColor=white&v=2)
+![Routing](https://img.shields.io/badge/Routing_%26_Switching-0A66C2?style=for-the-badge&logo=cisco&logoColor=white&v=2)
 
 ### 🖥️ Operating Systems & Infrastructure
-![Windows 11](https://img.shields.io/badge/Windows_11-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
-![Microsoft 365](https://img.shields.io/badge/Microsoft_365-D83B01?style=for-the-badge&logo=microsoft365&logoColor=white)
+![Windows 11](https://img.shields.io/badge/Windows_11-0078D4?style=for-the-badge&logo=windows11&logoColor=white&v=2)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black&v=2)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white&v=2)
+![Microsoft 365](https://img.shields.io/badge/Microsoft_365-D83B01?style=for-the-badge&logo=microsoft365&logoColor=white&v=2)
 
 ### 🔐 Security
-![Cybersecurity](https://img.shields.io/badge/Cybersecurity-C0392B?style=for-the-badge&logo=kalilinux&logoColor=white)
-![Vulnerability Mgmt](https://img.shields.io/badge/Vulnerability_Management-8E44AD?style=for-the-badge&logo=hackthebox&logoColor=white)
-![Access Control](https://img.shields.io/badge/Access_Control-2ECC71?style=for-the-badge&logo=auth0&logoColor=white)
+![Cybersecurity](https://img.shields.io/badge/Cybersecurity-C0392B?style=for-the-badge&logo=kalilinux&logoColor=white&v=2)
+![Vulnerability Mgmt](https://img.shields.io/badge/Vulnerability_Management-8E44AD?style=for-the-badge&logo=hackthebox&logoColor=white&v=2)
+![Access Control](https://img.shields.io/badge/Access_Control-2ECC71?style=for-the-badge&logo=auth0&logoColor=white&v=2)
 
 ### 🧰 Tools & Platforms
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)
-![Azure Portal](https://img.shields.io/badge/Azure_Portal-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white&v=2)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white&v=2)
+![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white&v=2)
+![Azure Portal](https://img.shields.io/badge/Azure_Portal-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white&v=2)
 
 ---
 
