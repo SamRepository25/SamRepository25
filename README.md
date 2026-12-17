@@ -121,7 +121,8 @@ Cybersecurity Intelligence Assistant Bot
 
 ---
 ### 📊 GitHub Stats
-<br>
+<br><br/>
+
 <div align="center">
 
 <img src="https://github-live-profile-stats.vercel.app/api/stats.svg" alt="Combined GitHub Stats, Most Used Languages, and Contribution Streaks" width="100%" />
