@@ -121,7 +121,6 @@ Cybersecurity Intelligence Assistant Bot
 
 ---
 ### 📊 GitHub Stats
-<br><br/>
 
 <div align="center">
 
