@@ -270,9 +270,7 @@ export default async function handler(req, res) {
     const languageBar = (() => {
       let x = 626;
       return topLanguages.map((language, index) => {
-        const width = index === topLanguages.length - 1
-          ? Math.max(0, 938 - x)
-          : 312 * language.percentage / 100;
+        const width = 312 * language.percentage / 100;
         const segment = `<rect x="${x.toFixed(2)}" y="178" width="${width.toFixed(2)}" height="10" fill="${language.color}"/>`;
         x += width;
         return segment;
