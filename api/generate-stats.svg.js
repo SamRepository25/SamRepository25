@@ -47,6 +47,88 @@ export default async function handler(req, res) {
     const profileData = await github(profileQuery, { from, to });
     const viewer = profileData.viewer;
     const recentCollection = viewer.contributionsCollection;
+
+    // Build lifetime contribution-day history so the longest streak is not
+    // limited to the last 365 days. GitHub's calendar is fetched one year at a time.
+    const contributionDays = new Map();
+    const firstYear = new Date(viewer.createdAt).getUTCFullYear();
+    const currentYear = now.getUTCFullYear();
+    const calendarQuery = `
+      query($from: DateTime!, $to: DateTime!) {
+        viewer {
+          contributionsCollection(from: $from, to: $to) {
+            contributionCalendar {
+              weeks { contributionDays { date contributionCount } }
+            }
+          }
+        }
+      }`;
+    for (let year = firstYear; year <= currentYear; year++) {
+      const yearFrom = `${year}-01-01T00:00:00Z`;
+      const yearTo = year === currentYear ? to : `${year}-12-31T23:59:59Z`;
+      const yearData = await github(calendarQuery, { from: yearFrom, to: yearTo });
+      for (const week of yearData.viewer.contributionsCollection.contributionCalendar.weeks) {
+        for (const day of week.contributionDays) {
+          if (day.date.startsWith(String(year))) {
+            contributionDays.set(day.date, day.contributionCount);
+          }
+        }
+      }
+    }
+
+    const activeDates = [...contributionDays.entries()]
+      .filter(([, count]) => count > 0)
+      .map(([date]) => date)
+      .sort();
+    const activeDateSet = new Set(activeDates);
+    const dateMs = date => Date.parse(`${date}T00:00:00Z`);
+    let longestStreak = 0;
+    let longestStart = null;
+    let longestEnd = null;
+    let runLength = 0;
+    let runStart = null;
+    let previousMs = null;
+
+    for (const date of activeDates) {
+      const currentMs = dateMs(date);
+      if (previousMs !== null && currentMs - previousMs === 86400000) {
+        runLength++;
+      } else {
+        runLength = 1;
+        runStart = date;
+      }
+      if (runLength > longestStreak) {
+        longestStreak = runLength;
+        longestStart = runStart;
+        longestEnd = date;
+      }
+      previousMs = currentMs;
+    }
+
+    const dateKey = date => date.toISOString().slice(0, 10);
+    const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+    const yesterday = new Date(today.getTime() - 86400000);
+    let streakCursor = activeDateSet.has(dateKey(today))
+      ? today
+      : activeDateSet.has(dateKey(yesterday)) ? yesterday : null;
+    let currentStreak = 0;
+    let currentStart = null;
+    let currentEnd = streakCursor ? dateKey(streakCursor) : null;
+    while (streakCursor && activeDateSet.has(dateKey(streakCursor))) {
+      currentStreak++;
+      currentStart = dateKey(streakCursor);
+      streakCursor = new Date(streakCursor.getTime() - 86400000);
+    }
+
+    const formatStreakDate = date => date
+      ? new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })
+      : "—";
+    const currentStreakRange = currentStreak
+      ? `${formatStreakDate(currentStart)} - ${formatStreakDate(currentEnd)}`
+      : "No active streak";
+    const longestStreakRange = longestStreak
+      ? `${formatStreakDate(longestStart)} - ${formatStreakDate(longestEnd)}`
+      : "No contributions yet";
     const commits = recentCollection.totalCommitContributions;
     const contributions = recentCollection.contributionCalendar.totalContributions;
     const repositories = new Set();
@@ -188,13 +270,13 @@ export default async function handler(req, res) {
         <text x="340" y="480" text-anchor="middle" fill="#56b6a9" font-size="14">Aug 16, 2025 - Present</text>
 
         <circle cx="548" cy="405" r="41" fill="none" stroke="#7aa2f7" stroke-width="6"/>
-        <text x="548" y="416" text-anchor="middle" fill="#c792ea" font-size="31" font-weight="700">3</text>
+        <text x="548" y="416" text-anchor="middle" fill="#c792ea" font-size="31" font-weight="700">${format(currentStreak)}</text>
         <text x="548" y="470" text-anchor="middle" fill="#c792ea" font-size="16" font-weight="700">Current Streak</text>
-        <text x="548" y="497" text-anchor="middle" fill="#56b6a9" font-size="14">Dec 13 - Dec 15</text>
+        <text x="548" y="497" text-anchor="middle" fill="#56b6a9" font-size="14">${currentStreakRange}</text>
 
-        <text x="756" y="414" text-anchor="middle" fill="#7aa2f7" font-size="34" font-weight="700">13</text>
+        <text x="756" y="414" text-anchor="middle" fill="#7aa2f7" font-size="34" font-weight="700">${format(longestStreak)}</text>
         <text x="756" y="448" text-anchor="middle" fill="#7aa2f7" font-size="17">Longest Streak</text>
-        <text x="756" y="480" text-anchor="middle" fill="#56b6a9" font-size="14">Aug 26 - Sep 7</text>
+        <text x="756" y="480" text-anchor="middle" fill="#56b6a9" font-size="14">${longestStreakRange}</text>
 
       </g>
     </svg>`;
