@@ -37,16 +37,16 @@ const contributionsQuery = `
   query($login: String!, $from: DateTime!, $to: DateTime!, $after: String) {
     user(login: $login) {
       contributionsCollection(from: $from, to: $to) {
-        commitContributionsByRepository(maxRepositories: 1000) {
+        commitContributionsByRepository(maxRepositories: 100) {
           repository { nameWithOwner }
         }
-        issueContributionsByRepository(maxRepositories: 1000) {
+        issueContributionsByRepository(maxRepositories: 100) {
           repository { nameWithOwner }
         }
-        pullRequestContributionsByRepository(maxRepositories: 1000) {
+        pullRequestContributionsByRepository(maxRepositories: 100) {
           repository { nameWithOwner }
         }
-        pullRequestReviewContributionsByRepository(maxRepositories: 1000) {
+        pullRequestReviewContributionsByRepository(maxRepositories: 100) {
           repository { nameWithOwner }
         }
         repositoryContributions(first: 100, after: $after) {
