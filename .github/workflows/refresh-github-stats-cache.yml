@@ -30,13 +30,35 @@ jobs:
           grep -q "<svg" assets/github-live-profile-stats.svg
           grep -q "</svg>" assets/github-live-profile-stats.svg
 
-      - name: Commit refreshed image
+      - name: Update README image cache key
+        run: |
+          HASH=$(sha256sum assets/github-live-profile-stats.svg | cut -c1-12)
+          export STATS_HASH="$HASH"
+          python - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          path = Path("README.md")
+          readme = path.read_text(encoding="utf-8")
+          updated, count = re.subn(
+              r"(https://github-live-profile-stats\\.vercel\\.app/api/stats\\.svg)\\?v=[^\\s\"')]+",
+              rf"\\1?v={os.environ['STATS_HASH']}",
+              readme,
+              count=1,
+          )
+          if count != 1:
+              raise SystemExit("Could not find the GitHub Stats image URL in README.md")
+          path.write_text(updated, encoding="utf-8")
+          PY
+
+      - name: Commit refreshed image and README cache key
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/github-live-profile-stats.svg
+          git add assets/github-live-profile-stats.svg README.md
           if git diff --cached --quiet; then
-            echo "Cached GitHub Stats image is already up to date."
+            echo "Cached GitHub Stats image and README URL are already up to date."
             exit 0
           fi
           git commit -m "chore: refresh cached GitHub stats image"
