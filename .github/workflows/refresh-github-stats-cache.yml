@@ -42,8 +42,8 @@ jobs:
           path = Path("README.md")
           readme = path.read_text(encoding="utf-8")
           updated, count = re.subn(
-              r"(https://github-live-profile-stats\\.vercel\\.app/api/stats\\.svg)\\?v=[^\\s\"')]+",
-              rf"\\1?v={os.environ['STATS_HASH']}",
+              r'(https://github-live-profile-stats\.vercel\.app/api/stats\.svg)\?v=[^" ]+',
+              lambda match: f"{match.group(1)}?v={os.environ['STATS_HASH']}",
               readme,
               count=1,
           )
