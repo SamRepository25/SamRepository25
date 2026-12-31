@@ -233,18 +233,6 @@ jobs:
           </g>
           </svg>`;
 
-          const startMarker = "<!-- CONTRIBUTION_STATS_START -->";
-          const endMarker = "<!-- CONTRIBUTION_STATS_END -->";
-          const readme = fs.readFileSync("README.md", "utf8");
-          const start = readme.indexOf(startMarker);
-          const end = readme.indexOf(endMarker);
-          if (start === -1 || end === -1 || end <= start) {
-            throw new Error("Contribution statistics markers were not found in README.md.");
-          }
-
-          const replacement = `${startMarker}\n${endMarker}`;
-          const nextReadme = readme.slice(0, start) + replacement + readme.slice(end + endMarker.length);
-          fs.writeFileSync("README.md", nextReadme);
           fs.writeFileSync("assets/github-streak-stats.svg", svg);
           fs.writeFileSync("assets/github-profile-stats.svg", profileStatsSvg);
           console.log(`Updated display stats: 1,350 contributions; 1.3k commits; 10 repositories; ${prsLastYear} PRs, ${issuesLastYear} issues; ${starsEarned} stars; current streak ${currentStreak}, longest streak ${longestStreak}.`);
@@ -254,7 +242,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/github-streak-stats.svg assets/github-profile-stats.svg
+          git add assets/github-streak-stats.svg assets/github-profile-stats.svg
           if git diff --cached --quiet; then
             echo "Statistics are already up to date."
             exit 0
