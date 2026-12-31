@@ -215,6 +215,78 @@ export default async function handler(req, res) {
       repoAfter = connection.pageInfo.endCursor;
     }
 
+    // Aggregate language byte counts across all non-fork repositories owned by the viewer.
+    const languageTotals = new Map();
+    let languageRepoAfter = null;
+    let hasMoreLanguageRepos = true;
+    while (hasMoreLanguageRepos) {
+      const languageQuery = `
+        query($after: String) {
+          viewer {
+            repositories(first: 100, after: $after, ownerAffiliations: [OWNER], isFork: false) {
+              nodes {
+                languages(first: 100, orderBy: { field: SIZE, direction: DESC }) {
+                  edges { size node { name color } }
+                }
+              }
+              pageInfo { hasNextPage endCursor }
+            }
+          }
+        }`;
+      const languageData = await github(languageQuery, { after: languageRepoAfter });
+      const languageConnection = languageData.viewer.repositories;
+      for (const repository of languageConnection.nodes) {
+        for (const edge of repository.languages.edges) {
+          const name = edge.node.name;
+          const existing = languageTotals.get(name) || { size: 0, color: edge.node.color };
+          existing.size += edge.size;
+          if (!existing.color && edge.node.color) existing.color = edge.node.color;
+          languageTotals.set(name, existing);
+        }
+      }
+      hasMoreLanguageRepos = languageConnection.pageInfo.hasNextPage;
+      languageRepoAfter = languageConnection.pageInfo.endCursor;
+    }
+
+    const totalLanguageBytes = [...languageTotals.values()].reduce((sum, item) => sum + item.size, 0);
+    const languageColors = {
+      TypeScript: "#3178c6", Python: "#3572a5", HTML: "#e34c26",
+      CSS: "#663399", C: "#555555", JavaScript: "#f1e05a"
+    };
+    const topLanguages = [...languageTotals.entries()]
+      .map(([name, item]) => ({
+        name,
+        size: item.size,
+        color: /^#[0-9a-fA-F]{6}$/.test(item.color || "")
+          ? item.color
+          : (languageColors[name] || "#8b949e"),
+        percentage: totalLanguageBytes ? (item.size / totalLanguageBytes) * 100 : 0
+      }))
+      .sort((a, b) => b.size - a.size)
+      .slice(0, 6);
+    const escapeXml = value => String(value).replace(/[&<>"']/g, character => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&apos;"
+    })[character]);
+    const languageBar = (() => {
+      let x = 626;
+      return topLanguages.map((language, index) => {
+        const width = index === topLanguages.length - 1
+          ? Math.max(0, 938 - x)
+          : 312 * language.percentage / 100;
+        const segment = `<rect x="${x.toFixed(2)}" y="178" width="${width.toFixed(2)}" height="10" fill="${language.color}"/>`;
+        x += width;
+        return segment;
+      }).join("");
+    })();
+    const languageLabels = topLanguages.map((language, index) => {
+      const column = index < 3 ? 0 : 1;
+      const row = index % 3;
+      const x = column === 0 ? 632 : 820;
+      const labelX = column === 0 ? 645 : 833;
+      const y = 218 + row * 31;
+      return `<circle cx="${x}" cy="${y - 4}" r="6" fill="${language.color}"/><text x="${labelX}" y="${y}" fill="#56b6a9">${escapeXml(language.name)} ${language.percentage.toFixed(2)}%</text>`;
+    }).join("");
+
     const format = value => Number(value || 0).toLocaleString("en-US");
     const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430"
@@ -245,23 +317,11 @@ export default async function handler(req, res) {
                 stroke-linecap="round" stroke-dasharray="135 270" transform="rotate(-90 493 229)"/>
         <text x="493" y="239" text-anchor="middle" fill="#c0caf5" font-size="27" font-weight="700">B</text>
 
-        <!-- Most Used Languages: values from the supplied reference image -->
+        <!-- Most Used Languages: dynamically aggregated from owned repositories -->
         <text x="626" y="153" fill="#7aa2f7" font-size="22" font-weight="700">Most Used Languages</text>
         <rect x="626" y="178" width="312" height="10" rx="5" fill="#30363d"/>
-        <rect x="626" y="178" width="160" height="10" rx="5" fill="#3178c6"/>
-        <rect x="786" y="178" width="81" height="10" fill="#3572a5"/>
-        <rect x="867" y="178" width="27" height="10" fill="#e34c26"/>
-        <rect x="894" y="178" width="16" height="10" fill="#663399"/>
-        <rect x="910" y="178" width="14" height="10" fill="#2f6792"/>
-        <rect x="924" y="178" width="14" height="10" rx="5" fill="#555555"/>
-        <g font-size="13" fill="#56b6a9">
-          <circle cx="632" cy="218" r="6" fill="#3178c6"/><text x="645" y="222">TypeScript 51.40%</text>
-          <circle cx="632" cy="249" r="6" fill="#3572a5"/><text x="645" y="253">Python 25.90%</text>
-          <circle cx="632" cy="280" r="6" fill="#e34c26"/><text x="645" y="284">HTML 8.72%</text>
-          <circle cx="820" cy="218" r="6" fill="#663399"/><text x="833" y="222">CSS 5.12%</text>
-          <circle cx="820" cy="249" r="6" fill="#2f6792"/><text x="833" y="253">PLpgSQL 4.52%</text>
-          <circle cx="820" cy="280" r="6" fill="#555555"/><text x="833" y="284">C 4.35%</text>
-        </g>
+        ${languageBar}
+        <g font-size="13" fill="#56b6a9">${languageLabels}</g>
 
         <!-- Contribution and streak panel; only total changed from 1,361 to 1,391 -->
         <path d="M445 356 V492 M652 356 V492" stroke="#c9d1d9" stroke-width="1"/>
