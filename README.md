@@ -126,7 +126,7 @@ My GitHub activity, contributions, and development statistics.
 
 <div align="center">
 
-<img src="https://github-live-profile-stats.vercel.app/api/stats.svg?v=5c734d324f67" alt="Combined GitHub Stats, Most Used Languages, and Contribution Streaks" width="100%" />
+<img src="https://github-live-profile-stats.vercel.app/api/stats.svg?v=a939395eccaf" alt="Combined GitHub Stats, Most Used Languages, and Contribution Streaks" width="100%" />
 
 </div>
 

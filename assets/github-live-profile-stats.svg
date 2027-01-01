@@ -16,11 +16,11 @@
         </g>
         <g fill="#c0caf5" font-size="15" font-weight="600">
           <text x="356" y="164">8</text>
-          <text x="356" y="196">1,454</text>
-          <text x="356" y="228">262</text>
+          <text x="356" y="196">1,505</text>
+          <text x="356" y="228">273</text>
           <text x="356" y="260">1</text>
           <text x="356" y="292">11</text>
-          <text x="356" y="324">1,730</text>
+          <text x="356" y="324">1,792</text>
         </g>
         <circle cx="493" cy="229" r="43" fill="none" stroke="#292e42" stroke-width="7"/>
         <circle cx="493" cy="229" r="43" fill="none" stroke="#7aa2f7" stroke-width="7"
@@ -30,12 +30,12 @@
         <!-- Most Used Languages: dynamically aggregated from owned repositories -->
         <text x="626" y="153" fill="#7aa2f7" font-size="22" font-weight="700">Most Used Languages</text>
         <rect x="626" y="178" width="312" height="10" rx="5" fill="#30363d"/>
-        <rect x="626.00" y="178" width="165.82" height="10" fill="#3178c6"/><rect x="791.82" y="178" width="67.47" height="10" fill="#3572A5"/><rect x="859.29" y="178" width="22.77" height="10" fill="#e34c26"/><rect x="882.06" y="178" width="15.71" height="10" fill="#663399"/><rect x="897.77" y="178" width="12.71" height="10" fill="#336790"/><rect x="910.49" y="178" width="11.33" height="10" fill="#555555"/>
-        <g font-size="13" fill="#56b6a9"><circle cx="632" cy="214" r="6" fill="#3178c6"/><text x="645" y="218" fill="#56b6a9">TypeScript 53.15%</text><circle cx="632" cy="245" r="6" fill="#3572A5"/><text x="645" y="249" fill="#56b6a9">Python 21.62%</text><circle cx="632" cy="276" r="6" fill="#e34c26"/><text x="645" y="280" fill="#56b6a9">HTML 7.30%</text><circle cx="820" cy="214" r="6" fill="#663399"/><text x="833" y="218" fill="#56b6a9">CSS 5.04%</text><circle cx="820" cy="245" r="6" fill="#336790"/><text x="833" y="249" fill="#56b6a9">PLpgSQL 4.07%</text><circle cx="820" cy="276" r="6" fill="#555555"/><text x="833" y="280" fill="#56b6a9">C 3.63%</text></g>
+        <rect x="626.00" y="178" width="154.40" height="10" fill="#3178c6"/><rect x="780.40" y="178" width="61.50" height="10" fill="#3572A5"/><rect x="841.90" y="178" width="32.79" height="10" fill="#dea584"/><rect x="874.70" y="178" width="20.76" height="10" fill="#e34c26"/><rect x="895.46" y="178" width="14.32" height="10" fill="#663399"/><rect x="909.78" y="178" width="11.59" height="10" fill="#336790"/>
+        <g font-size="13" fill="#56b6a9"><circle cx="632" cy="214" r="6" fill="#3178c6"/><text x="645" y="218" fill="#56b6a9">TypeScript 49.49%</text><circle cx="632" cy="245" r="6" fill="#3572A5"/><text x="645" y="249" fill="#56b6a9">Python 19.71%</text><circle cx="632" cy="276" r="6" fill="#dea584"/><text x="645" y="280" fill="#56b6a9">Rust 10.51%</text><circle cx="820" cy="214" r="6" fill="#e34c26"/><text x="833" y="218" fill="#56b6a9">HTML 6.65%</text><circle cx="820" cy="245" r="6" fill="#663399"/><text x="833" y="249" fill="#56b6a9">CSS 4.59%</text><circle cx="820" cy="276" r="6" fill="#336790"/><text x="833" y="280" fill="#56b6a9">PLpgSQL 3.71%</text></g>
 
         <!-- Contribution and streak panel; only total changed from 1,361 to 1,391 -->
         <path d="M445 356 V492 M652 356 V492" stroke="#c9d1d9" stroke-width="1"/>
-        <text x="340" y="414" text-anchor="middle" fill="#7aa2f7" font-size="34" font-weight="700">1,730</text>
+        <text x="340" y="414" text-anchor="middle" fill="#7aa2f7" font-size="34" font-weight="700">1,792</text>
         <text x="340" y="448" text-anchor="middle" fill="#7aa2f7" font-size="17">Total Contributions</text>
         <text x="340" y="480" text-anchor="middle" fill="#56b6a9" font-size="14">Aug 16, 2025 - Present</text>
 
