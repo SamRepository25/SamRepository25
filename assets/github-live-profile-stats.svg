@@ -16,11 +16,11 @@
         </g>
         <g fill="#c0caf5" font-size="15" font-weight="600">
           <text x="356" y="164">8</text>
-          <text x="356" y="196">1,511</text>
+          <text x="356" y="196">1,517</text>
           <text x="356" y="228">275</text>
           <text x="356" y="260">1</text>
           <text x="356" y="292">11</text>
-          <text x="356" y="324">1,800</text>
+          <text x="356" y="324">1,806</text>
         </g>
         <circle cx="493" cy="229" r="43" fill="none" stroke="#292e42" stroke-width="7"/>
         <circle cx="493" cy="229" r="43" fill="none" stroke="#7aa2f7" stroke-width="7"
@@ -35,14 +35,14 @@
 
         <!-- Contribution and streak panel; only total changed from 1,361 to 1,391 -->
         <path d="M445 356 V492 M652 356 V492" stroke="#c9d1d9" stroke-width="1"/>
-        <text x="340" y="414" text-anchor="middle" fill="#7aa2f7" font-size="34" font-weight="700">1,800</text>
+        <text x="340" y="414" text-anchor="middle" fill="#7aa2f7" font-size="34" font-weight="700">1,806</text>
         <text x="340" y="448" text-anchor="middle" fill="#7aa2f7" font-size="17">Total Contributions</text>
         <text x="340" y="480" text-anchor="middle" fill="#56b6a9" font-size="14">Aug 16, 2025 - Present</text>
 
         <circle cx="548" cy="405" r="41" fill="none" stroke="#7aa2f7" stroke-width="6"/>
-        <text x="548" y="416" text-anchor="middle" fill="#c792ea" font-size="31" font-weight="700">2</text>
+        <text x="548" y="416" text-anchor="middle" fill="#c792ea" font-size="31" font-weight="700">3</text>
         <text x="548" y="470" text-anchor="middle" fill="#c792ea" font-size="16" font-weight="700">Current Streak</text>
-        <text x="548" y="497" text-anchor="middle" fill="#56b6a9" font-size="14">Dec 31 - Jan 1</text>
+        <text x="548" y="497" text-anchor="middle" fill="#56b6a9" font-size="14">Dec 31 - Jan 2</text>
 
         <text x="756" y="414" text-anchor="middle" fill="#7aa2f7" font-size="34" font-weight="700">13</text>
         <text x="756" y="448" text-anchor="middle" fill="#7aa2f7" font-size="17">Longest Streak</text>
